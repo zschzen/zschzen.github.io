@@ -14,12 +14,26 @@
   --overlay: #141414d9;
   --overlay-foreground: #f5f5f3;
 
+  /* States: fills carry the dark --on-fill in both themes, the others are ink on the page */
+  --ok-fill: #98c379;
+  --warn-fill: #e5c07b;
+  --error-fill: #e8868e;
+  --on-fill: #141414;
+  --warn: #8a6100;
+  --error: #b3363f;
+  --accent: #a86a00;
+
+  /* Ground of the JOGUIN cartridges, the same in both themes */
+  --scene: #101218;
+
   --c-bg: var(--background);
   --c-scrollbar: var(--secondary);
   --c-scrollbar-hover: var(--muted-foreground);
 }
 
-html.dark {
+/* .theme-dark keeps a part of the page dark in both themes. */
+html.dark,
+.theme-dark {
   --background: #141414;
   --foreground: #f0f0ee;
   --muted-foreground: #9b9b96;
@@ -30,6 +44,9 @@ html.dark {
   --secondary-foreground: #f0f0ee;
   --secondary-muted-foreground: #a5a5a0;
   --secondary-hover: #2e2e2b;
+  --warn: #e5c07b;
+  --error: #e8868e;
+  --accent: #ffbe3c;
 }
 
 /* Background stays on html (not body) so the fixed starfield paints above it. */

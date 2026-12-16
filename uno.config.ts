@@ -18,6 +18,14 @@ const tokens = [
   'secondary-hover',
   'overlay',
   'overlay-foreground',
+  'ok-fill',
+  'warn-fill',
+  'error-fill',
+  'on-fill',
+  'warn',
+  'error',
+  'accent',
+  'scene',
 ]
 
 export default defineConfig({
@@ -61,6 +69,14 @@ export default defineConfig({
     'btn-secondary': 'btn bg-secondary text-secondary-foreground hover:bg-secondary-hover',
     'btn-sm': 'px-4! py-2! text-sm!',
     'btn-icon': 'inline-flex shrink-0 items-center justify-center w-11 h-11 rounded-pill bg-secondary text-secondary-foreground transition-colors duration-150 hover:bg-secondary-hover lg:w-10 lg:h-10 disabled:op45',
+    // Compact controls of an embed, 44px tall under a finger
+    'btn-control': 'inline-flex shrink-0 items-center justify-center gap-1.5 min-h-9 rounded-pill px-3.5 py-1.5 text-sm font-medium leading-5 text-secondary-foreground transition-colors duration-150 disabled:op45 aria-disabled:cursor-progress media-coarse:min-h-11 motion-reduce:transition-none media-forced:(border border-[ButtonText])',
+    'btn-control-ghost': 'btn-control hover:enabled:bg-secondary-hover',
+    'btn-control-primary': 'btn-control bg-primary text-primary-foreground hover:op90',
+    'btn-control-icon': 'w-12 px-0!',
+    'icon-md': 'h-4.5! w-4.5! shrink-0',
+    'control-group': 'flex flex-wrap gap-0.5 max-w-full rounded-[22px] bg-secondary p-[3px]',
+    'sign': 'inline-flex items-center gap-1.5 text-secondary-muted-foreground',
     'link': 'underline-offset-4 decoration-1 hover:underline',
     'link-arrow': 'link inline-flex items-center gap-1.5 text-[15px] font-medium leading-[1.45] text-foreground',
     'tag': 'rounded-pill bg-secondary px-3 py-1 text-[13px] leading-[1.4] text-secondary-foreground',

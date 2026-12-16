@@ -7,6 +7,7 @@ export default antfu(
     formatters: true,
     ignores: [
       'public/**',
+      'src/joguin/vendor/**',
       '.tokensave/**',
     ],
     markdown: {

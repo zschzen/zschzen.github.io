@@ -7,6 +7,7 @@
     "dev": "vite",
     "build:ssg": "cross-env NODE_ENV=production vite-ssg build",
     "build:fonts": "tsx ./scripts/copy-fonts.ts",
+    "build:carts": "tsx ./scripts/build-carts.ts",
     "build:rss": "tsx ./scripts/rss.ts",
     "build:post": "npm run build:fonts && npm run build:rss",
     "build": "npm run build:ssg && npm run build:post",

@@ -22,6 +22,7 @@ declare module 'vue' {
     GlslShaders: typeof import('./src/components/GlslShaders.vue')['default']
     HomePage: typeof import('./src/components/HomePage.vue')['default']
     ImageViewer: typeof import('./src/components/ImageViewer.vue')['default']
+    JoguinEmbed: typeof import('./src/components/JoguinEmbed.vue')['default']
     LanguageSwitch: typeof import('./src/components/LanguageSwitch.vue')['default']
     LeveGL: typeof import('./src/components/icons/LeveGL.vue')['default']
     ListLabs: typeof import('./src/components/ListLabs.vue')['default']

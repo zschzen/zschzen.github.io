@@ -276,6 +276,62 @@
       "png"
     ]
   },
+  "/src/joguin/carts/boids/memory.en.loop.gif": {
+    "name": "memory-en-loop-1e265684",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/src/joguin/carts/boids/memory.en.png": {
+    "name": "memory-en-d332cd50",
+    "formats": [
+      "jxl",
+      "webp"
+    ]
+  },
+  "/src/joguin/carts/boids/memory.pt.loop.gif": {
+    "name": "memory-pt-loop-b937e298",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/src/joguin/carts/boids/memory.pt.png": {
+    "name": "memory-pt-862bc2cc",
+    "formats": [
+      "jxl",
+      "webp"
+    ]
+  },
+  "/src/joguin/carts/boids/neighbours.en.loop.gif": {
+    "name": "neighbours-en-loop-e12c9e2d",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/src/joguin/carts/boids/neighbours.en.png": {
+    "name": "neighbours-en-dcf356aa",
+    "formats": [
+      "jxl",
+      "webp"
+    ]
+  },
+  "/src/joguin/carts/boids/neighbours.pt.loop.gif": {
+    "name": "neighbours-pt-loop-2b52319d",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/src/joguin/carts/boids/neighbours.pt.png": {
+    "name": "neighbours-pt-b06f94fd",
+    "formats": [
+      "jxl",
+      "webp"
+    ]
+  },
   "https://github.com/SOHNE/Dura2D/raw/main/res/dura2d.gif": {
     "name": "dura2d-ecadaf7b",
     "formats": [

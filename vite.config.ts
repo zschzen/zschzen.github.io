@@ -36,6 +36,7 @@ import SVG from 'vite-svg-loader'
 import { VueRouterAutoImports } from 'vue-router/unplugin'
 import VueRouter from 'vue-router/vite'
 import { makeVariants } from './scripts/img-compress.ts'
+import { joguinPlayer } from './scripts/joguin-player.ts'
 import { markdownTags } from './scripts/markdown-tags.ts'
 import { slugify } from './scripts/slugify.ts'
 import { site } from './src/site.ts'
@@ -57,10 +58,15 @@ export default defineConfig({
       '@vueuse/core',
       'mermaid',
     ],
+    // clang fetches its own wasm at run time; pre-bundling it breaks those lookups
+    exclude: ['@yowasp/clang'],
   },
+  worker: { format: 'es' },
   plugins: [
     // A new image gets its lighter formats here, before anything reads src/images.json
     { name: 'image-variants', buildStart: makeVariants },
+
+    joguinPlayer(),
 
     UnoCSS(),
 
