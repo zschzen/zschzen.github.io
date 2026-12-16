@@ -72,6 +72,8 @@ watch(useMediaQuery('(min-width: 1024px)'), desktop => desktop && closeMenu())
       </button>
     </div>
 
+    <SectionTrail />
+
     <dialog
       id="mobile-menu"
       ref="menu"

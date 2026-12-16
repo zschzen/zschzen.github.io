@@ -19,7 +19,7 @@ const featuredLabs = projects.filter(p => p.featured).flatMap(p => p.media ?? []
 </script>
 
 <template>
-  <div>
+  <div data-sections>
     <section class="col flex flex-col gap-6 pt-10 lg:gap-8 lg:pt-24">
       <div class="flex items-center gap-4 lg:gap-5">
         <img

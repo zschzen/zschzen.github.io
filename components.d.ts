@@ -39,6 +39,7 @@ declare module 'vue' {
     ProjectThumb: typeof import('./src/components/ProjectThumb.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SectionTrail: typeof import('./src/components/SectionTrail.vue')['default']
     SelectedWork: typeof import('./src/components/SelectedWork.vue')['default']
     SiteFooter: typeof import('./src/components/SiteFooter.vue')['default']
     SiteHeader: typeof import('./src/components/SiteHeader.vue')['default']

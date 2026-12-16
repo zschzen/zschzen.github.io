@@ -45,6 +45,11 @@ html {
   scroll-margin-top: 5rem;
 }
 
+/* And the section row under it (SectionTrail.vue). */
+[data-sections] [id] {
+  scroll-margin-top: 6.5rem;
+}
+
 /* Scroll lock while a dialog (mobile menu, lab entry) is open. */
 html:has(dialog[open]) {
   overflow: hidden;

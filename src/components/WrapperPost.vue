@@ -31,8 +31,31 @@ async function renderMermaid() {
   await mermaid.run({ querySelector: '.mermaid', suppressErrors: true })
 }
 
+// Each paragraph rises a little the first time it enters the screen. Nothing is hidden before that, so the text is there
+// without scripts, for search and for print.
+function revealParagraphs() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return
+  let first = true // What is already on the screen has the entrance of the page, .slide-enter-content
+  const observer = new IntersectionObserver((entries) => {
+    let i = 0
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting)
+        continue
+      observer.unobserve(target)
+      if (!first)
+        target.animate({ opacity: [0, 1], translate: ['0 0.625rem', '0 0'] }, { duration: 500, delay: 60 * i++, easing: 'ease-out', fill: 'backwards' })
+    }
+    first = false
+  })
+  content.value?.querySelectorAll('.prose > :is(p, blockquote), .prose > :is(ul, ol) > li').forEach(paragraph => observer.observe(paragraph))
+  onBeforeUnmount(() => observer.disconnect())
+}
+
 onMounted(() => {
   renderMermaid()
+  if (frontmatter.date)
+    revealParagraphs()
 })
 
 watch(() => route.path, () => nextTick(() => renderMermaid()))
@@ -78,7 +101,7 @@ const showComments = computed(() => {
   </header>
 
   <article
-    ref="content" :lang="frontmatter.lang"
+    ref="content" :lang="frontmatter.lang" :data-sections="frontmatter.date ? '' : undefined"
     :class="[frontmatter.tocAlwaysOn ? 'toc-always-on' : '', frontmatter.class]"
   >
     <slot />
