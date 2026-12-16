@@ -14,6 +14,7 @@ declare module 'vue' {
     AppImage: typeof import('./src/components/AppImage.vue')['default']
     AppLink: typeof import('./src/components/AppLink.vue')['default']
     Background: typeof import('./src/components/Background.vue')['default']
+    BarChart: typeof import('./src/components/BarChart.vue')['default']
     Dura2D: typeof import('./src/components/icons/Dura2D.vue')['default']
     ExperienceItem: typeof import('./src/components/ExperienceItem.vue')['default']
     FilterTabs: typeof import('./src/components/FilterTabs.vue')['default']
