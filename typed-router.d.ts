@@ -199,6 +199,20 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/cacando-gargalos': RouteRecordInfo<
+      '/posts/cacando-gargalos',
+      '/posts/cacando-gargalos',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/cacando-gargalos.en': RouteRecordInfo<
+      '/posts/cacando-gargalos.en',
+      '/posts/cacando-gargalos/en',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/chip0u-interpreter': RouteRecordInfo<
       '/posts/chip0u-interpreter',
       '/posts/chip0u-interpreter',
@@ -840,6 +854,22 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/basic-trigonometric.md': {
       routes:
         | '/posts/basic-trigonometric'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/posts/cacando-gargalos.md': {
+      routes:
+        | '/posts/cacando-gargalos'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/posts/cacando-gargalos.en.md': {
+      routes:
+        | '/posts/cacando-gargalos.en'
       views:
         | never
       pathParamNames:

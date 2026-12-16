@@ -47,6 +47,22 @@
       "webp"
     ]
   },
+  "/assets/img/posts/boids/header.jpg": {
+    "name": "header-7ccc04aa",
+    "formats": [
+      "avif",
+      "jxl",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/boids/lado-a-lado.jpg": {
+    "name": "lado-a-lado-669cf46e",
+    "formats": [
+      "avif",
+      "jxl",
+      "webp"
+    ]
+  },
   "/assets/img/posts/chip0u/header.gif": {
     "name": "header-966d55d1",
     "formats": [
@@ -154,6 +170,14 @@
     "name": "2025-08-13-432675d9",
     "formats": [
       "webp"
+    ]
+  },
+  "/masters/boids/header.mp4": {
+    "name": "header-d8ae2828",
+    "formats": [
+      "avif",
+      "webp",
+      "gif"
     ]
   },
   "/photos/p-2020-11-10-16-11-59-000-1.jpg": {

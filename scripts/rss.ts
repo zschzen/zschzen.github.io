@@ -50,7 +50,10 @@ async function buildBlogRSS() {
           if (data.lang !== 'en')
             return
 
-          const html = markdown.render(content)
+          // x.en.md is the translation served at /posts/x/en
+          const link = DOMAIN + i.replace(/^pages\/posts(.+?)(?:\.([a-z]{2}))?\.md$/, (_, path, lang) => `/posts${path}${lang ? `/${lang}` : ''}`)
+          // Embeds need the page: a feed reader gets a link to it
+          const html = markdown.render(content.replace(/<(?:JoguinEmbed|BarChart)\s[^>]*title="([^"]*)"[^>]*>/g, (_, title) => `<p><a href="${link}">${title}</a></p>`))
             .replace('src="/', `src="${DOMAIN}/`)
 
           if (data.image?.startsWith('/'))
@@ -61,7 +64,7 @@ async function buildBlogRSS() {
             date: new Date(data.date),
             content: html,
             author: [AUTHOR],
-            link: DOMAIN + i.replace(/^pages\/posts(.+)\.md$/, '/posts$1'),
+            link,
           }
         }),
     ))
