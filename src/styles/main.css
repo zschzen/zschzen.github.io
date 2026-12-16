@@ -84,7 +84,7 @@ html:has(dialog[open]) {
   }
 }
 
-/* Filter tabs, sort and search rows: full width below lg, in .col at lg. */
+/* Tag, sort and search rows: in line with .col, whatever the width they are in. */
 .px-col {
   padding-inline: var(--col-inset);
 }

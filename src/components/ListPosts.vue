@@ -84,7 +84,7 @@ const section = props.under ? `/${props.under.split('/')[1]}` : ''
             >
           </label>
         </div>
-        <FilterTabs v-model="kind" :options="tabs" :label="t.filterPosts" class="px-col" />
+        <FilterTabs v-model="kind" :options="tabs" :label="t.filterPosts" />
       </div>
 
       <article v-if="featured" class="col flex flex-col gap-3 pt-8 lg:gap-4 lg:pt-12">

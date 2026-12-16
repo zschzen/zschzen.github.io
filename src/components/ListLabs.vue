@@ -42,8 +42,8 @@ const items = computed(() => props.limit
       </a>
     </header>
 
-    <div class="pt-4 lg:col lg:pt-10">
-      <FilterTabs v-model="category" :options="tabs" :label="t.filterLab" class="px-col" />
+    <div class="pt-4 lg:pt-10">
+      <FilterTabs v-model="category" :options="tabs" :label="t.filterLab" />
     </div>
 
     <ul class="col grid grid-cols-2 gap-x-2 gap-y-7 pt-6 lg:grid-cols-3 lg:gap-x-4 lg:gap-y-10 lg:pt-10">

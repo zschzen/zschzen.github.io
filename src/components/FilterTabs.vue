@@ -8,7 +8,7 @@ defineProps<{
 
 const model = defineModel<string>({ required: true })
 
-// On narrow screens the row scrolls sideways: keep the selected tab in view,
+// What does not fit runs to the edges of the screen and scrolls, as the media rails do: keep the selected tab in view,
 // e.g. when opened from /lab?category=simulation. Scrolls the row only, never the page.
 const group = ref<HTMLElement>()
 
@@ -19,11 +19,13 @@ function reveal(behavior: ScrollBehavior) {
     return
   const row = el.getBoundingClientRect()
   const box = tab.getBoundingClientRect()
-  const inset = Number.parseFloat(getComputedStyle(el).paddingLeft)
-  if (box.left < row.left + inset)
-    el.scrollBy({ left: box.left - row.left - inset, behavior })
-  else if (box.right > row.right - inset)
-    el.scrollBy({ left: box.right - row.right + inset, behavior })
+  const { paddingLeft, paddingRight } = getComputedStyle(el)
+  const left = row.left + Number.parseFloat(paddingLeft)
+  const right = row.right - Number.parseFloat(paddingRight)
+  if (box.left < left)
+    el.scrollBy({ left: box.left - left, behavior })
+  else if (box.right > right)
+    el.scrollBy({ left: box.right - right, behavior })
 }
 
 onMounted(() => reveal('auto'))
@@ -31,7 +33,7 @@ watch(model, () => nextTick(() => reveal('smooth')))
 </script>
 
 <template>
-  <div ref="group" role="group" :aria-label="label" class="no-scrollbar flex gap-2 overflow-x-auto">
+  <div ref="group" v-drag-scroll role="group" :aria-label="label" class="rail -my-1 snap-none! gap-2! py-1">
     <button
       v-for="o in options"
       :key="o.value"

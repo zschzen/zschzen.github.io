@@ -33,8 +33,8 @@ const list = computed(() => {
       </p>
     </header>
 
-    <div class="flex flex-col gap-1 pt-6 lg:col lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:pt-10">
-      <FilterTabs v-model="type" :options="tabs" :label="t.filterProjects" class="px-col" />
+    <div class="flex flex-col gap-1 pt-6 lg:gap-3 lg:pt-10">
+      <FilterTabs v-model="type" :options="tabs" :label="t.filterProjects" />
       <div class="px-col">
         <label class="relative inline-flex items-center">
           <span class="sr-only">{{ t.sortProjects }}</span>
