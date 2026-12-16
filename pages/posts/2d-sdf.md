@@ -4,6 +4,7 @@ date: 2024-06-06T11:40:00Z
 lang: pt
 duration: 15min
 type: post
+tags: [rendering, math]
 ---
 
 <!-- transpiled from blog.peres.dev/GRAPHICS/2024-05-29-2d-sdf.md -->

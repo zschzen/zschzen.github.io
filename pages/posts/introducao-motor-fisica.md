@@ -4,6 +4,7 @@ date: 2024-02-06T00:40:00Z
 lang: pt
 duration: 11min
 type: post
+tags: [physics, gamedev]
 ---
 
 <!-- transpiled from blog.peres.dev/PHYSICS/2024-02-06-introducao-motor-fisica.md -->

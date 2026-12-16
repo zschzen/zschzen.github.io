@@ -2,6 +2,7 @@
 import type { Post, PostKind } from '~/types'
 import { usePosts } from '~/logics/content'
 import { useLocalPath, useSiteLang } from '~/logics/i18n'
+import { fold, TAGS, tagWords } from '~/logics/tags'
 import { formatDate, readTime, useQueryState } from '~/logics/utils'
 import { useMessages } from '~/messages'
 
@@ -16,6 +17,7 @@ const lang = useSiteLang()
 const local = useLocalPath()
 
 const kind = useQueryState('type', props.type ?? 'all')
+const tag = useQueryState('tag', '')
 const query = ref('')
 const search = refDebounced(query, 150)
 
@@ -24,12 +26,21 @@ const tabs = computed(() => [
   ...kinds.map(k => ({ value: k, label: t.value.kindsMany[k], count: all.value.filter(p => p.kind === k).length })),
 ].filter(({ count }) => count))
 
+const tags = computed(() => Object.keys(TAGS)
+  .map(key => ({ key, name: TAGS[key]![lang.value], count: all.value.filter(p => p.tags.includes(key) && (kind.value === 'all' || p.kind === kind.value)).length }))
+  .filter(({ key, count }) => count || key === tag.value)
+  .sort((a, b) => a.name.localeCompare(b.name)))
+
+// Every word has to be in the title or, as #word, start one of the tags
 const filtered = computed(() => {
-  const q = search.value.trim().toLowerCase()
-  return all.value.filter(p => (kind.value === 'all' || p.kind === kind.value) && (!q || p.title.toLowerCase().includes(q)))
+  const words = fold(search.value).split(/\s+/).filter(Boolean)
+  return all.value.filter((p) => {
+    const text = `${fold(p.title)} ${tagWords(p.tags)}`
+    return (kind.value === 'all' || p.kind === kind.value) && (!tag.value || p.tags.includes(tag.value)) && words.every(word => text.includes(word))
+  })
 })
 
-const featured = computed(() => props.under || search.value || !['all', 'post'].includes(kind.value)
+const featured = computed(() => props.under || search.value || tag.value || !['all', 'post'].includes(kind.value)
   ? undefined
   : filtered.value.find(p => p.kind === 'post'))
 
@@ -85,6 +96,17 @@ const section = props.under ? `/${props.under.split('/')[1]}` : ''
           </label>
         </div>
         <FilterTabs v-model="kind" :options="tabs" :label="t.filterPosts" />
+      </div>
+
+      <div v-drag-scroll role="group" :aria-label="t.filterTags" class="no-scrollbar flex gap-1.5 overflow-x-auto px-col pt-3 lg:col lg:flex-wrap lg:pt-4">
+        <button
+          v-for="{ key, name, count } in tags" :key="key" type="button" :aria-pressed="tag === key"
+          class="tag inline-flex shrink-0 items-center gap-1 transition-colors duration-150 media-coarse:min-h-9"
+          :class="tag === key ? 'bg-primary! text-primary-foreground!' : 'hover:bg-secondary-hover'"
+          @click="tag = tag === key ? '' : key"
+        >
+          #{{ name }} <span class="op70">{{ count }}</span>
+        </button>
       </div>
 
       <article v-if="featured" class="col flex flex-col gap-3 pt-8 lg:gap-4 lg:pt-12">

@@ -4,6 +4,7 @@ date: 2024-02-06T16:00:00Z
 lang: en
 duration: 15min
 type: note
+tags: [emulators, cpp]
 ---
 
 It is known that a game engineer needs to be curious, as this is one of the essential characteristics to create interactive and fun experiences. And this is exactly what I love the most about what I do: being curious, after all "why yes is not an answer". I always want to know how things work, how I can improve them, and what are the challenges involved.

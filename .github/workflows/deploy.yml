@@ -43,6 +43,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
         continue-on-error: true
 
+      - name: Test
+        run: pnpm run test
+
       - name: Build
         run: pnpm run build
 

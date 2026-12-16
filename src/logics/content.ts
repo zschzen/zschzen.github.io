@@ -43,6 +43,7 @@ function listPosts(routes: RouteRecordNormalized[], lang: Lang, under?: string):
       title: fm.title,
       date: fm.date,
       kind,
+      tags: fm.tags ?? [],
       lang: (fm.lang ?? 'en') as Lang,
       langs: versionsIn(routes, original.path).map(version => version.lang),
       duration: fm.duration,

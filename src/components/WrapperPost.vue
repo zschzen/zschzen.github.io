@@ -69,6 +69,9 @@ const showComments = computed(() => {
       </span>
       <PostLangs :langs="versions.map(version => version.lang)" />
     </p>
+    <p v-if="frontmatter.tags?.length" class="flex flex-wrap gap-1.5" :lang="lang">
+      <PostTag v-for="tag in frontmatter.tags" :key="tag" :name="tag" class="tag no-underline! transition-colors duration-150 hover:bg-secondary-hover" />
+    </p>
     <p v-if="frontmatter.draft" class="mt-2 w-full rounded-lg bg-secondary px-4 py-3 text-[15px] text-secondary-foreground" :lang="lang">
       {{ t.draft }}
     </p>

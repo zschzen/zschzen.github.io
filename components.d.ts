@@ -33,6 +33,7 @@ declare module 'vue' {
     PhotoSlide: typeof import('./src/components/photos/PhotoSlide.vue')['default']
     PostLangs: typeof import('./src/components/PostLangs.vue')['default']
     PostRow: typeof import('./src/components/PostRow.vue')['default']
+    PostTag: typeof import('./src/components/PostTag.vue')['default']
     ProfileLinks: typeof import('./src/components/ProfileLinks.vue')['default']
     ProjectCard: typeof import('./src/components/ProjectCard.vue')['default']
     ProjectThumb: typeof import('./src/components/ProjectThumb.vue')['default']

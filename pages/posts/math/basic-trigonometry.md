@@ -4,6 +4,7 @@ date: 2023-06-19T16:00:00Z
 lang: en
 duration: 6min
 type: post
+tags: [math]
 ---
 
 [[toc]]

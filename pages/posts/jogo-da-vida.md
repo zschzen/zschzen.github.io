@@ -5,6 +5,7 @@ date: 2025-02-09T00:40:00Z
 lang: pt
 duration: 3min
 type: post
+tags: [simulation]
 ---
 
 <!-- transpiled from blog.peres.dev/MATH/2025-01-29-jogo-da-vida.md -->

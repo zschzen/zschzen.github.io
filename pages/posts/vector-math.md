@@ -4,6 +4,7 @@ date: 2023-06-21T03:00:00Z
 lang: en
 duration: 10min
 type: post
+tags: [math, gamedev]
 ---
 
 <!-- transpiled from blog.peres.dev/MATH/2023-06-21-vector-math.md -->

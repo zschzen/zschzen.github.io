@@ -4,6 +4,7 @@ date: 2024-02-06T00:40:00Z
 lang: en
 duration: 15min
 type: post
+tags: [emulators, cpp]
 ---
 
 <!-- transpiled from blog.peres.dev/PROJECTS/2024-02-18-chip0u-interpreter.md -->

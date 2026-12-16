@@ -11,6 +11,7 @@
     "build:post": "npm run build:fonts && npm run build:rss",
     "build": "npm run build:ssg && npm run build:post",
     "preview": "vite preview",
+    "test": "tsx --test \"{src,scripts}/**/*.test.ts\"",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

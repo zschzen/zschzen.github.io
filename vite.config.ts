@@ -36,6 +36,7 @@ import SVG from 'vite-svg-loader'
 import { VueRouterAutoImports } from 'vue-router/unplugin'
 import VueRouter from 'vue-router/vite'
 import { makeVariants } from './scripts/img-compress.ts'
+import { markdownTags } from './scripts/markdown-tags.ts'
 import { slugify } from './scripts/slugify.ts'
 import { site } from './src/site.ts'
 
@@ -187,6 +188,8 @@ export default defineConfig({
         })
 
         use(GitHubAlerts)
+
+        use(markdownTags)
 
         const mathjaxInstance = await createMathjaxInstance({
           output: 'svg',

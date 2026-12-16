@@ -4,6 +4,7 @@ date: 2023-06-19T07:00:00Z
 lang: en
 duration: 11min
 type: post
+tags: [math, gamedev]
 ---
 
 <!-- transpiled from blog.peres.dev/MATH/2013-06-19-basic-trigonometric.md -->

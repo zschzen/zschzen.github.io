@@ -7,6 +7,8 @@ export interface Post {
   title: string
   date: string
   kind: PostKind
+  /** Keys of logics/tags.ts */
+  tags: string[]
   lang: Lang
   /** Every language it can be read in, that of the original first */
   langs: Lang[]

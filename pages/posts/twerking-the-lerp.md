@@ -4,6 +4,7 @@ date: 2023-06-10T00:40:00Z
 lang: en
 duration: 9min
 type: post
+tags: [math, gamedev]
 ---
 
 <!-- transpiled from blog.peres.dev/MATH/2023-06-10-easing.md -->

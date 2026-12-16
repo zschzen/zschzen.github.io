@@ -4,6 +4,7 @@ date: 2025-08-15T12:13:55Z
 lang: pt
 duration: 3min
 type: note
+tags: [assembly]
 ---
 
 [[toc]]

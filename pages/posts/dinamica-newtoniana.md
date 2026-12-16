@@ -4,6 +4,7 @@ date: 2024-09-19T00:40:00Z
 lang: pt
 duration: 18min
 type: post
+tags: [physics, math, simulation]
 ---
 
 <!-- transpiled from blog.peres.dev/PHYSICS/2024-09-19-dinamica-newtoniana.md -->
