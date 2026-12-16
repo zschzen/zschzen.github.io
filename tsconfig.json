@@ -11,9 +11,9 @@
     "resolveJsonModule": true,
     "types": [
       "node",
-      "vite/client",
-      "unplugin-vue-router/client"
+      "vite/client"
     ],
+    "allowImportingTsExtensions": true,
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,

@@ -2,7 +2,7 @@
   "name": "peres.dev",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@11.9.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "vite",
     "build:ssg": "cross-env NODE_ENV=production vite-ssg build",
@@ -25,7 +25,9 @@
     "@giscus/vue": "catalog:build",
     "@unhead/vue": "catalog:frontend",
     "@unocss/reset": "catalog:frontend",
+    "@unovis/ts": "catalog:frontend",
     "@vueuse/core": "catalog:frontend",
+    "@yowasp/clang": "catalog:frontend",
     "codemirror": "catalog:frontend",
     "dayjs": "catalog:frontend",
     "mermaid": "catalog:frontend",
@@ -92,13 +94,13 @@
     "unplugin-icons": "catalog:build",
     "unplugin-vue-components": "catalog:build",
     "unplugin-vue-markdown": "catalog:build",
-    "unplugin-vue-router": "catalog:build",
     "vite": "catalog:build",
     "vite-plugin-inspect": "catalog:build",
     "vite-plugin-optimize-exclude": "catalog:build",
     "vite-ssg": "catalog:build",
     "vite-svg-loader": "catalog:build",
-    "vue-tsc": "catalog:dev"
+    "vue-tsc": "catalog:dev",
+    "wasm-vips": "catalog:dev"
   },
   "resolutions": {
     "vite": "catalog:build"

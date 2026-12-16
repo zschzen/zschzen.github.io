@@ -28,14 +28,14 @@ import Icons from 'unplugin-icons/vite'
 import Components from 'unplugin-vue-components/vite'
 
 import Markdown from 'unplugin-vue-markdown/vite'
-import { VueRouterAutoImports } from 'unplugin-vue-router'
-
-import VueRouter from 'unplugin-vue-router/vite'
 import { defineConfig } from 'vite'
+
 import Inspect from 'vite-plugin-inspect'
 import Exclude from 'vite-plugin-optimize-exclude'
 import SVG from 'vite-svg-loader'
-import { slugify } from './scripts/slugify'
+import { VueRouterAutoImports } from 'vue-router/unplugin'
+import VueRouter from 'vue-router/vite'
+import { slugify } from './scripts/slugify.ts'
 
 const promises: Promise<any>[] = []
 const isProduction = process.env.NODE_ENV === 'production'
@@ -43,7 +43,7 @@ const isProduction = process.env.NODE_ENV === 'production'
 export default defineConfig({
   resolve: {
     alias: [
-      { find: '~/', replacement: `${resolve(__dirname, 'src')}/` },
+      { find: '~/', replacement: `${resolve(import.meta.dirname, 'src')}/` },
     ],
   },
 
@@ -61,6 +61,7 @@ export default defineConfig({
     VueRouter({
       extensions: ['.vue', '.md'],
       routesFolder: 'pages',
+      caseSensitive: false, // keep current matching; vue-router plans to flip this default
       // logs: true,
       extendRoute(route) {
         const path = route.components.get('default')
@@ -171,6 +172,9 @@ export default defineConfig({
           delimiters: 'dollars', // supports both $...$ and \(...\) syntax
           a11y: false, // accessibility support
         })
+        // 0.26.2 passes enableAssistiveMml even with a11y off, which @mathjax/src 4 rejects as unknown
+        if (mathjaxInstance)
+          delete (mathjaxInstance.documentOptions as Partial<typeof mathjaxInstance.documentOptions>).enableAssistiveMml
         await mathjaxInstance?.outputStyle()
         if (mathjaxInstance)
           use(mathjax, mathjaxInstance)
