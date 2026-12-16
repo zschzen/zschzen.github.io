@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { projectMedia, useProjects } from '~/logics/content'
+import { useMessages } from '~/messages'
 import { site } from '~/site'
 
+const t = useMessages()
 const projects = useProjects()
   .filter(p => p.featured)
   .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
@@ -10,7 +12,7 @@ const projects = useProjects()
 <template>
   <ul class="flex flex-col gap-18 lg:gap-28">
     <li v-for="p in projects" :key="p.path" class="flex flex-col gap-4 lg:gap-6">
-      <MediaCarousel :items="projectMedia(p)" :label="`${p.title} media`" />
+      <MediaCarousel :items="projectMedia(p)" :label="t.media(p.title)" />
       <!-- Head (title + meta), body (description + tags), then the action. -->
       <div class="col flex flex-col gap-3 lg:gap-6">
         <div class="flex flex-col gap-3 lg:gap-4">
@@ -27,7 +29,7 @@ const projects = useProjects()
               <span class="shrink-0 text-sm leading-[1.4] text-muted-foreground lg:text-[15px]">{{ p.status ?? p.year }}</span>
             </div>
             <p v-if="p.role || p.nda" class="text-sm leading-[1.4] text-muted-foreground lg:text-[15px]">
-              {{ [p.role, p.nda && 'Under NDA'].filter(Boolean).join(' · ') }}
+              {{ [p.role, p.nda && t.nda].filter(Boolean).join(' · ') }}
             </p>
           </div>
           <div class="flex flex-col gap-3">
@@ -42,10 +44,10 @@ const projects = useProjects()
           </div>
         </div>
         <a v-if="p.nda" :href="`mailto:${site.email}?subject=${encodeURIComponent(p.title)}`" class="link-arrow self-start py-2.5 lg:py-0">
-          Ask me for details<span class="sr-only"> about {{ p.title }}</span> <span class="i-ph-envelope-simple h-4! w-4!" aria-hidden="true" />
+          {{ t.ask }}<span class="sr-only">{{ t.askAbout(p.title) }}</span> <span class="i-ph-envelope-simple h-4! w-4!" aria-hidden="true" />
         </a>
         <RouterLink v-else :to="p.path" class="link-arrow self-start py-2.5 lg:py-0">
-          Read case study <span class="i-ph-arrow-right h-4! w-4!" aria-hidden="true" />
+          {{ t.caseStudy }} <span class="i-ph-arrow-right h-4! w-4!" aria-hidden="true" />
         </RouterLink>
       </div>
     </li>

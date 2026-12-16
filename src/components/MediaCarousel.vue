@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { MediaItem } from '~/types'
+import { useMessages } from '~/messages'
 
 const props = defineProps<{ items: MediaItem[], label: string }>()
 
+const t = useMessages()
 const rail = ref<HTMLUListElement>()
 const index = ref(0)
 const atEnd = ref(false)
@@ -79,7 +81,7 @@ defineExpose({ playFirstVideo })
               class="h-full w-full object-cover"
             />
           </template>
-          <button v-else type="button" class="group relative block h-full w-full" :aria-label="`Play video: ${item.caption ?? item.alt ?? label}`" @click="playing = i">
+          <button v-else type="button" class="group relative block h-full w-full" :aria-label="`${t.playVideo}: ${item.caption ?? item.alt ?? label}`" @click="playing = i">
             <AppImage v-if="item.poster" :src="item.poster" alt="" loading="lazy" class="h-full w-full object-cover" />
             <video v-else :src="`${item.src}#t=0.1`" preload="metadata" muted playsinline tabindex="-1" class="pointer-events-none h-full w-full object-cover" />
             <span class="play-overlay transition-transform duration-150 group-hover:scale-105" aria-hidden="true">
@@ -100,10 +102,10 @@ defineExpose({ playFirstVideo })
         <p aria-live="polite">
           {{ index + 1 }} / {{ items.length }}
         </p>
-        <button type="button" class="btn-icon hidden lg:inline-flex" aria-label="Previous slide" :disabled="index === 0" @click="scrollToSlide(index - 1)">
+        <button type="button" class="btn-icon hidden lg:inline-flex" :aria-label="t.previous" :disabled="index === 0" @click="scrollToSlide(index - 1)">
           <span class="i-ph-arrow-left h-4! w-4!" aria-hidden="true" />
         </button>
-        <button type="button" class="btn-icon hidden lg:inline-flex" aria-label="Next slide" :disabled="atEnd" @click="scrollToSlide(index + 1)">
+        <button type="button" class="btn-icon hidden lg:inline-flex" :aria-label="t.next" :disabled="atEnd" @click="scrollToSlide(index + 1)">
           <span class="i-ph-arrow-right h-4! w-4!" aria-hidden="true" />
         </button>
       </div>

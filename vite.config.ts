@@ -37,6 +37,7 @@ import { VueRouterAutoImports } from 'vue-router/unplugin'
 import VueRouter from 'vue-router/vite'
 import { makeVariants } from './scripts/img-compress.ts'
 import { slugify } from './scripts/slugify.ts'
+import { site } from './src/site.ts'
 
 const promises: Promise<any>[] = []
 const isProduction = process.env.NODE_ENV === 'production'
@@ -68,12 +69,24 @@ export default defineConfig({
       caseSensitive: false, // keep current matching; vue-router plans to flip this default
       // logs: true,
       extendRoute(route) {
+        // index.pt.md is the translation of its folder: /projects/pt, and /pt for the home page
+        if (/\/index\/[a-z]{2}$/.test(route.fullPath))
+          route.path = route.fullPath.replace(/\/index(?=\/[a-z]{2}$)/, '')
+
         const path = route.components.get('default')
         if (!path)
           return
 
         if (path.endsWith('.md')) {
           const { data } = matter(fs.readFileSync(path, 'utf-8'))
+          // A translated project says only what changes with the language: the rest, media included, comes from the original
+          const original = path.replace(/\.[a-z]{2}\.md$/, '.md')
+          if (original !== path && path.includes('/pages/projects/')) {
+            const { data: base } = matter(fs.readFileSync(original, 'utf-8'))
+            const media = base.media?.map((item: object, i: number) => ({ ...item, ...data.media?.[i] }))
+            route.addToMeta({ frontmatter: { ...base, ...data, ...media && { media } } })
+            return
+          }
           route.addToMeta({
             frontmatter: data,
           })
@@ -94,7 +107,7 @@ export default defineConfig({
       wrapperComponent: (id) => {
         if (id.includes('/lab/'))
           return 'WrapperLab'
-        if (id.includes('/pages/projects/') && !id.endsWith('index.md'))
+        if (id.includes('/pages/projects/') && !/index(?:\.\w+)?\.md$/.test(id))
           return 'WrapperProject'
         return 'WrapperPost'
       },
@@ -221,7 +234,7 @@ export default defineConfig({
           if (!id.endsWith('.md') || id.includes('/lab/'))
             return
           const route = basename(id, '.md')
-          if (route === 'index' || frontmatter.image || !frontmatter.title)
+          if (/^index(?:\.\w+)?$/.test(route) || frontmatter.image || !frontmatter.title)
             return
           const path = `og/${route}.png`
           const pageImage = `${id.slice(0, -3)}.png`
@@ -231,7 +244,7 @@ export default defineConfig({
           else if (isProduction) {
             promises.push(generateOg(frontmatter.title!.replace(/\s-\s.*$/, '').trim(), `public/${path}`))
           }
-          frontmatter.image = `https://peres.dev/${path}`
+          frontmatter.image = `${site.url}/${path}`
         })()
         if (id.includes('/lab/'))
           return { head: {}, frontmatter }

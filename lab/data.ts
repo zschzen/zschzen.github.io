@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import type { Lang } from '~/logics/i18n'
 
 interface LabModule {
   default: Component
@@ -32,6 +33,7 @@ function findMedia(baseName: string): LabItem['media'] {
 }
 
 export const demoItems: LabItem[] = Object.entries(pages)
+  .filter(([path]) => /^\.\/[\d-]+\.md$/.test(path)) // The translations, x.pt.md, join in labItems
   .map(([path, page]) => {
     const date = path.slice(2, -3) // './2025-03-04.md' -> '2025-03-04'
     return {
@@ -44,3 +46,11 @@ export const demoItems: LabItem[] = Object.entries(pages)
     }
   })
   .sort((a, b) => b.date.localeCompare(a.date))
+
+/** The entries in a language, the original of each one where it has no translation */
+export function labItems(lang: Lang): LabItem[] {
+  return demoItems.map((item) => {
+    const page = pages[`./${item.date}.${lang}.md`]
+    return page ? { ...item, comp: page.default, title: page.title ?? item.title } : item
+  })
+}

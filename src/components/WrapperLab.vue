@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import dayjs from 'dayjs'
 import { useProjects } from '~/logics/content'
+import { useSiteLang } from '~/logics/i18n'
+import { formatDate } from '~/logics/utils'
+import { useMessages } from '~/messages'
 
 // Lab entries render as cards (lab/*.md). Clicking a card opens a dialog with
 // the clip, the markdown notes, and links to the post, source or case study.
@@ -10,6 +12,9 @@ const props = defineProps<{
   media?: { type: 'video' | 'image', content: string }
 }>()
 
+const t = useMessages()
+const lang = useSiteLang()
+const category = computed(() => t.value.categories[props.frontmatter.category] ?? props.frontmatter.category)
 const video = ref<HTMLVideoElement>()
 const motionOk = useMediaQuery('(prefers-reduced-motion: no-preference)')
 
@@ -46,12 +51,12 @@ const links = computed(() => {
   const link = props.frontmatter.link as string | undefined
   if (link) {
     const label = link.includes('linkedin.com')
-      ? 'See the post'
-      : link.includes('github.com') ? 'Source on GitHub' : 'Open link'
+      ? t.value.seePost
+      : link.includes('github.com') ? t.value.source : t.value.openLink
     list.push({ to: link, label, icon: 'i-ph-arrow-up-right' })
   }
   if (project)
-    list.push({ to: project.path, label: `${project.title} case study`, icon: 'i-ph-arrow-right' })
+    list.push({ to: project.path, label: t.value.caseStudyOf(project.title), icon: 'i-ph-arrow-right' })
   return list
 })
 </script>
@@ -78,7 +83,7 @@ const links = computed(() => {
           {{ frontmatter.title }}
         </span>
         <span class="text-[13px] leading-[1.45] text-muted-foreground lg:text-sm">
-          {{ frontmatter.category }}, {{ dayjs(date).format('MMM YYYY') }}
+          {{ category }}, {{ formatDate(date, lang, 'MMM YYYY') }}
         </span>
       </span>
     </button>
@@ -97,10 +102,10 @@ const links = computed(() => {
               {{ frontmatter.title }}
             </h2>
             <p class="text-sm leading-[1.45] text-muted-foreground lg:text-[15px]">
-              {{ frontmatter.category }}, {{ dayjs(date).format('MMMM YYYY') }}
+              {{ category }}, {{ formatDate(date, lang, 'MMMM YYYY') }}
             </p>
           </div>
-          <button type="button" class="btn-icon" aria-label="Close" @click="dialog?.close()">
+          <button type="button" class="btn-icon" :aria-label="t.close" @click="dialog?.close()">
             <span class="i-ph-x h-4! w-4!" aria-hidden="true" />
           </button>
         </div>

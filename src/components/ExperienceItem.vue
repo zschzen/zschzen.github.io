@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useProjects } from '~/logics/content'
+import { useLocalPath } from '~/logics/i18n'
+import { useMessages } from '~/messages'
 
 const props = defineProps<{
   position: string
@@ -10,8 +12,10 @@ const props = defineProps<{
   projects?: string[]
 }>()
 
+const t = useMessages()
+const local = useLocalPath()
 const titles = new Map(useProjects().map(p => [p.path, p.title]))
-const links = (props.projects ?? []).filter(to => titles.has(to)).map(to => ({ to, title: titles.get(to) }))
+const links = (props.projects ?? []).map(local).filter(to => titles.has(to)).map(to => ({ to, title: titles.get(to) }))
 </script>
 
 <template>
@@ -29,7 +33,7 @@ const links = (props.projects ?? []).filter(to => titles.has(to)).map(to => ({ t
     <p v-if="description" class="order-4 col-span-2 text-[15px] leading-[1.55] text-muted-foreground">
       {{ description }}
     </p>
-    <ul v-if="links.length" :aria-label="`Projects at ${org}`" class="order-5 col-span-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px] leading-[1.55]">
+    <ul v-if="links.length" :aria-label="t.projectsAt(org)" class="order-5 col-span-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px] leading-[1.55]">
       <li v-for="l in links" :key="l.to">
         <RouterLink :to="l.to" class="link underline">
           {{ l.title }}

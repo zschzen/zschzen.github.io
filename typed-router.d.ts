@@ -52,6 +52,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/lab.pt': RouteRecordInfo<
+      '/lab.pt',
+      '/lab/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/notes/': RouteRecordInfo<
       '/notes/',
       '/notes',
@@ -64,6 +71,13 @@ declare module 'vue-router/auto-routes' {
       '/notes/:slug',
       { slug: ParamValue<true> },
       { slug: ParamValue<false> },
+      | never
+    >,
+    '/notes/index.pt': RouteRecordInfo<
+      '/notes/index.pt',
+      '/notes/pt',
+      Record<never, never>,
+      Record<never, never>,
       | never
     >,
     '/notes/2024/chip8': RouteRecordInfo<
@@ -92,6 +106,13 @@ declare module 'vue-router/auto-routes' {
       '/poems/:slug',
       { slug: ParamValue<true> },
       { slug: ParamValue<false> },
+      | never
+    >,
+    '/poems/index.pt': RouteRecordInfo<
+      '/poems/index.pt',
+      '/poems/pt',
+      Record<never, never>,
+      Record<never, never>,
       | never
     >,
     '/poems/2016/asma': RouteRecordInfo<
@@ -155,6 +176,13 @@ declare module 'vue-router/auto-routes' {
       '/posts/:slug',
       { slug: ParamValue<true> },
       { slug: ParamValue<false> },
+      | never
+    >,
+    '/posts/index.pt': RouteRecordInfo<
+      '/posts/index.pt',
+      '/posts/pt',
+      Record<never, never>,
+      Record<never, never>,
       | never
     >,
     '/posts/2d-sdf': RouteRecordInfo<
@@ -234,9 +262,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/index.pt': RouteRecordInfo<
+      '/projects/index.pt',
+      '/projects/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/actis': RouteRecordInfo<
       '/projects/actis',
       '/projects/actis',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/actis.pt': RouteRecordInfo<
+      '/projects/actis.pt',
+      '/projects/actis/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -248,9 +290,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/ae6502.pt': RouteRecordInfo<
+      '/projects/ae6502.pt',
+      '/projects/ae6502/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/cameboy': RouteRecordInfo<
       '/projects/cameboy',
       '/projects/cameboy',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/cameboy.pt': RouteRecordInfo<
+      '/projects/cameboy.pt',
+      '/projects/cameboy/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -262,9 +318,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/chip0u.pt': RouteRecordInfo<
+      '/projects/chip0u.pt',
+      '/projects/chip0u/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/cix502': RouteRecordInfo<
       '/projects/cix502',
       '/projects/cix502',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/cix502.pt': RouteRecordInfo<
+      '/projects/cix502.pt',
+      '/projects/cix502/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -276,9 +346,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/colorblindness.pt': RouteRecordInfo<
+      '/projects/colorblindness.pt',
+      '/projects/colorblindness/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/cozer': RouteRecordInfo<
       '/projects/cozer',
       '/projects/cozer',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/cozer.pt': RouteRecordInfo<
+      '/projects/cozer.pt',
+      '/projects/cozer/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -290,9 +374,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/deferred-jobs.pt': RouteRecordInfo<
+      '/projects/deferred-jobs.pt',
+      '/projects/deferred-jobs/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/dura2d': RouteRecordInfo<
       '/projects/dura2d',
       '/projects/dura2d',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/dura2d.pt': RouteRecordInfo<
+      '/projects/dura2d.pt',
+      '/projects/dura2d/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -304,9 +402,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/free-breeze.pt': RouteRecordInfo<
+      '/projects/free-breeze.pt',
+      '/projects/free-breeze/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/game-da-cidadania': RouteRecordInfo<
       '/projects/game-da-cidadania',
       '/projects/game-da-cidadania',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/game-da-cidadania.pt': RouteRecordInfo<
+      '/projects/game-da-cidadania.pt',
+      '/projects/game-da-cidadania/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -318,9 +430,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/glasm.pt': RouteRecordInfo<
+      '/projects/glasm.pt',
+      '/projects/glasm/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/ilha-das-pedras-falantes': RouteRecordInfo<
       '/projects/ilha-das-pedras-falantes',
       '/projects/ilha-das-pedras-falantes',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/ilha-das-pedras-falantes.pt': RouteRecordInfo<
+      '/projects/ilha-das-pedras-falantes.pt',
+      '/projects/ilha-das-pedras-falantes/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -332,9 +458,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/kwartz.pt': RouteRecordInfo<
+      '/projects/kwartz.pt',
+      '/projects/kwartz/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/levegl': RouteRecordInfo<
       '/projects/levegl',
       '/projects/levegl',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/levegl.pt': RouteRecordInfo<
+      '/projects/levegl.pt',
+      '/projects/levegl/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -346,9 +486,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/parque-da-matematica.pt': RouteRecordInfo<
+      '/projects/parque-da-matematica.pt',
+      '/projects/parque-da-matematica/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/ray-tracing-one-weekend': RouteRecordInfo<
       '/projects/ray-tracing-one-weekend',
       '/projects/ray-tracing-one-weekend',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/ray-tracing-one-weekend.pt': RouteRecordInfo<
+      '/projects/ray-tracing-one-weekend.pt',
+      '/projects/ray-tracing-one-weekend/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -360,9 +514,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/rhio.pt': RouteRecordInfo<
+      '/projects/rhio.pt',
+      '/projects/rhio/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/robots-fight-at-night': RouteRecordInfo<
       '/projects/robots-fight-at-night',
       '/projects/robots-fight-at-night',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/robots-fight-at-night.pt': RouteRecordInfo<
+      '/projects/robots-fight-at-night.pt',
+      '/projects/robots-fight-at-night/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -374,9 +542,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/run-coliru.pt': RouteRecordInfo<
+      '/projects/run-coliru.pt',
+      '/projects/run-coliru/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/shader-one': RouteRecordInfo<
       '/projects/shader-one',
       '/projects/shader-one',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/shader-one.pt': RouteRecordInfo<
+      '/projects/shader-one.pt',
+      '/projects/shader-one/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -388,9 +570,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/simulador-arduino.pt': RouteRecordInfo<
+      '/projects/simulador-arduino.pt',
+      '/projects/simulador-arduino/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/slidev-addon-cpp-runner': RouteRecordInfo<
       '/projects/slidev-addon-cpp-runner',
       '/projects/slidev-addon-cpp-runner',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/slidev-addon-cpp-runner.pt': RouteRecordInfo<
+      '/projects/slidev-addon-cpp-runner.pt',
+      '/projects/slidev-addon-cpp-runner/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -402,6 +598,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/the-ashes-of-jorge.pt': RouteRecordInfo<
+      '/projects/the-ashes-of-jorge.pt',
+      '/projects/the-ashes-of-jorge/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/vosgi': RouteRecordInfo<
       '/projects/vosgi',
       '/projects/vosgi',
@@ -409,9 +612,30 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/projects/vosgi.pt': RouteRecordInfo<
+      '/projects/vosgi.pt',
+      '/projects/vosgi/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/projects/vulkano': RouteRecordInfo<
       '/projects/vulkano',
       '/projects/vulkano',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/projects/vulkano.pt': RouteRecordInfo<
+      '/projects/vulkano.pt',
+      '/projects/vulkano/pt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/index.pt': RouteRecordInfo<
+      '/index.pt',
+      '/pt',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -453,6 +677,14 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/lab.pt.md': {
+      routes:
+        | '/lab.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/notes/index.md': {
       routes:
         | '/notes/'
@@ -468,6 +700,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | 'slug'
+    }
+    'pages/notes/index.pt.md': {
+      routes:
+        | '/notes/index.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
     }
     'pages/notes/2024/chip8.md': {
       routes:
@@ -500,6 +740,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | 'slug'
+    }
+    'pages/poems/index.pt.md': {
+      routes:
+        | '/poems/index.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
     }
     'pages/poems/2016/asma.md': {
       routes:
@@ -572,6 +820,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | 'slug'
+    }
+    'pages/posts/index.pt.md': {
+      routes:
+        | '/posts/index.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
     }
     'pages/posts/2d-sdf.md': {
       routes:
@@ -661,9 +917,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/index.pt.md': {
+      routes:
+        | '/projects/index.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/actis.md': {
       routes:
         | '/projects/actis'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/actis.pt.md': {
+      routes:
+        | '/projects/actis.pt'
       views:
         | never
       pathParamNames:
@@ -677,9 +949,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/ae6502.pt.md': {
+      routes:
+        | '/projects/ae6502.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/cameboy.md': {
       routes:
         | '/projects/cameboy'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/cameboy.pt.md': {
+      routes:
+        | '/projects/cameboy.pt'
       views:
         | never
       pathParamNames:
@@ -693,9 +981,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/chip0u.pt.md': {
+      routes:
+        | '/projects/chip0u.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/cix502.md': {
       routes:
         | '/projects/cix502'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/cix502.pt.md': {
+      routes:
+        | '/projects/cix502.pt'
       views:
         | never
       pathParamNames:
@@ -709,9 +1013,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/colorblindness.pt.md': {
+      routes:
+        | '/projects/colorblindness.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/cozer.md': {
       routes:
         | '/projects/cozer'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/cozer.pt.md': {
+      routes:
+        | '/projects/cozer.pt'
       views:
         | never
       pathParamNames:
@@ -725,9 +1045,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/deferred-jobs.pt.md': {
+      routes:
+        | '/projects/deferred-jobs.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/dura2d.md': {
       routes:
         | '/projects/dura2d'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/dura2d.pt.md': {
+      routes:
+        | '/projects/dura2d.pt'
       views:
         | never
       pathParamNames:
@@ -741,9 +1077,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/free-breeze.pt.md': {
+      routes:
+        | '/projects/free-breeze.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/game-da-cidadania.md': {
       routes:
         | '/projects/game-da-cidadania'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/game-da-cidadania.pt.md': {
+      routes:
+        | '/projects/game-da-cidadania.pt'
       views:
         | never
       pathParamNames:
@@ -757,9 +1109,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/glasm.pt.md': {
+      routes:
+        | '/projects/glasm.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/ilha-das-pedras-falantes.md': {
       routes:
         | '/projects/ilha-das-pedras-falantes'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/ilha-das-pedras-falantes.pt.md': {
+      routes:
+        | '/projects/ilha-das-pedras-falantes.pt'
       views:
         | never
       pathParamNames:
@@ -773,9 +1141,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/kwartz.pt.md': {
+      routes:
+        | '/projects/kwartz.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/levegl.md': {
       routes:
         | '/projects/levegl'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/levegl.pt.md': {
+      routes:
+        | '/projects/levegl.pt'
       views:
         | never
       pathParamNames:
@@ -789,9 +1173,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/parque-da-matematica.pt.md': {
+      routes:
+        | '/projects/parque-da-matematica.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/ray-tracing-one-weekend.md': {
       routes:
         | '/projects/ray-tracing-one-weekend'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/ray-tracing-one-weekend.pt.md': {
+      routes:
+        | '/projects/ray-tracing-one-weekend.pt'
       views:
         | never
       pathParamNames:
@@ -805,9 +1205,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/rhio.pt.md': {
+      routes:
+        | '/projects/rhio.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/robots-fight-at-night.md': {
       routes:
         | '/projects/robots-fight-at-night'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/robots-fight-at-night.pt.md': {
+      routes:
+        | '/projects/robots-fight-at-night.pt'
       views:
         | never
       pathParamNames:
@@ -821,9 +1237,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/run-coliru.pt.md': {
+      routes:
+        | '/projects/run-coliru.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/shader-one.md': {
       routes:
         | '/projects/shader-one'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/shader-one.pt.md': {
+      routes:
+        | '/projects/shader-one.pt'
       views:
         | never
       pathParamNames:
@@ -837,9 +1269,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/simulador-arduino.pt.md': {
+      routes:
+        | '/projects/simulador-arduino.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/slidev-addon-cpp-runner.md': {
       routes:
         | '/projects/slidev-addon-cpp-runner'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/slidev-addon-cpp-runner.pt.md': {
+      routes:
+        | '/projects/slidev-addon-cpp-runner.pt'
       views:
         | never
       pathParamNames:
@@ -853,6 +1301,14 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/the-ashes-of-jorge.pt.md': {
+      routes:
+        | '/projects/the-ashes-of-jorge.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/vosgi.md': {
       routes:
         | '/projects/vosgi'
@@ -861,9 +1317,33 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/projects/vosgi.pt.md': {
+      routes:
+        | '/projects/vosgi.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/projects/vulkano.md': {
       routes:
         | '/projects/vulkano'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/projects/vulkano.pt.md': {
+      routes:
+        | '/projects/vulkano.pt'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/index.pt.md': {
+      routes:
+        | '/index.pt'
       views:
         | never
       pathParamNames:

@@ -1,3 +1,5 @@
+import type { Lang } from './logics/i18n'
+
 export type PostKind = 'post' | 'note' | 'poem'
 
 export interface Post {
@@ -5,7 +7,9 @@ export interface Post {
   title: string
   date: string
   kind: PostKind
-  lang?: string
+  lang: Lang
+  /** Every language it can be read in, that of the original first */
+  langs: Lang[]
   duration?: string
   place?: string
   excerpt?: string

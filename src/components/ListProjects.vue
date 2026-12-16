@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { useProjects } from '~/logics/content'
 import { useQueryState } from '~/logics/utils'
+import { useMessages } from '~/messages'
 
+const t = useMessages()
 const projects = useProjects()
 const type = useQueryState('type', 'all')
 const sort = useQueryState('sort', 'newest')
 
 const categories = [...new Set(projects.map(p => p.category).filter(Boolean))].sort() as string[]
-const tabs = [
-  { value: 'all', label: 'All', count: projects.length },
-  ...categories.map(c => ({ value: c.toLowerCase(), label: c, count: projects.filter(p => p.category === c).length })),
-]
+const tabs = computed(() => [
+  { value: 'all', label: t.value.all, count: projects.length },
+  ...categories.map(c => ({ value: c.toLowerCase(), label: t.value.categories[c] ?? c, count: projects.filter(p => p.category === c).length })),
+])
 
 const list = computed(() => {
   const items = type.value === 'all'
@@ -24,21 +26,21 @@ const list = computed(() => {
   <div>
     <header class="page-intro">
       <h1 class="h-display">
-        Projects
+        {{ t.projects }}
       </h1>
       <p class="page-sub">
-        Engines, games, tools and emulators I've built since 2011.
+        {{ t.projectsNote }}
       </p>
     </header>
 
     <div class="flex flex-col gap-1 pt-6 lg:col lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:pt-10">
-      <FilterTabs v-model="type" :options="tabs" label="Filter projects by type" class="px-col" />
+      <FilterTabs v-model="type" :options="tabs" :label="t.filterProjects" class="px-col" />
       <div class="px-col">
         <label class="relative inline-flex items-center">
-          <span class="sr-only">Sort projects</span>
+          <span class="sr-only">{{ t.sortProjects }}</span>
           <select v-model="sort" class="cursor-pointer appearance-none bg-transparent py-3 pr-6 text-[15px] font-medium leading-[1.4] lg:py-2">
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
+            <option value="newest">{{ t.newest }}</option>
+            <option value="oldest">{{ t.oldest }}</option>
           </select>
           <span class="i-ph-caret-down pointer-events-none absolute right-0 h-4! w-4!" aria-hidden="true" />
         </label>
@@ -79,7 +81,7 @@ const list = computed(() => {
         rel="noopener"
         class="link-arrow py-2.5 lg:py-0"
       >
-        All open-source projects <span class="i-ph-arrow-up-right h-4! w-4!" aria-hidden="true" />
+        {{ t.openSource }} <span class="i-ph-arrow-up-right h-4! w-4!" aria-hidden="true" />
       </a>
     </p>
   </div>

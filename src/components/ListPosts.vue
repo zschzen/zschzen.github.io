@@ -1,27 +1,32 @@
 <script setup lang="ts">
 import type { Post, PostKind } from '~/types'
 import { usePosts } from '~/logics/content'
+import { useLocalPath, useSiteLang } from '~/logics/i18n'
 import { formatDate, readTime, useQueryState } from '~/logics/utils'
+import { useMessages } from '~/messages'
 
 // `type` preselects a tab (/notes, /poems). `under` renders one folder
 // (/notes/2024) as a plain archive without controls.
 const props = defineProps<{ type?: PostKind, under?: string }>()
 
 const all = usePosts(props.under)
-const labels: Record<PostKind, string> = { post: 'Posts', note: 'Notes', poem: 'Poems' }
+const kinds: PostKind[] = ['post', 'note', 'poem']
+const t = useMessages()
+const lang = useSiteLang()
+const local = useLocalPath()
 
 const kind = useQueryState('type', props.type ?? 'all')
 const query = ref('')
 const search = refDebounced(query, 150)
 
-const tabs = [
-  { value: 'all', label: 'All', count: all.length },
-  ...(Object.keys(labels) as PostKind[]).map(k => ({ value: k, label: labels[k], count: all.filter(p => p.kind === k).length })),
-].filter(t => t.count)
+const tabs = computed(() => [
+  { value: 'all', label: t.value.all, count: all.value.length },
+  ...kinds.map(k => ({ value: k, label: t.value.kindsMany[k], count: all.value.filter(p => p.kind === k).length })),
+].filter(({ count }) => count))
 
 const filtered = computed(() => {
   const q = search.value.trim().toLowerCase()
-  return all.filter(p => (kind.value === 'all' || p.kind === kind.value) && (!q || p.title.toLowerCase().includes(q)))
+  return all.value.filter(p => (kind.value === 'all' || p.kind === kind.value) && (!q || p.title.toLowerCase().includes(q)))
 })
 
 const featured = computed(() => props.under || search.value || !['all', 'post'].includes(kind.value)
@@ -45,8 +50,8 @@ const section = props.under ? `/${props.under.split('/')[1]}` : ''
 <template>
   <div>
     <header v-if="under" class="page-intro">
-      <RouterLink :to="section" class="link-arrow py-2.5 lg:py-0">
-        <span class="i-ph-arrow-left h-4! w-4!" aria-hidden="true" /> All writing
+      <RouterLink :to="local(section)" class="link-arrow py-2.5 lg:py-0">
+        <span class="i-ph-arrow-left h-4! w-4!" aria-hidden="true" /> {{ t.allWriting }}
       </RouterLink>
       <h1 class="h-display capitalize">
         {{ under.split('/').pop() }}
@@ -56,13 +61,13 @@ const section = props.under ? `/${props.under.split('/')[1]}` : ''
     <template v-else>
       <header class="page-intro">
         <h1 class="h-display">
-          Writing
+          {{ t.nav.writing }}
         </h1>
         <p class="page-sub">
-          Tutorials, study notes and the occasional poem about games, rendering and physics.
+          {{ t.writingNote }}
         </p>
         <a href="/feed.xml" class="link-arrow py-2.5 lg:py-0">
-          RSS feed <span class="i-ph-rss-simple h-4! w-4!" aria-hidden="true" />
+          {{ t.rss }} <span class="i-ph-rss-simple h-4! w-4!" aria-hidden="true" />
         </a>
       </header>
 
@@ -70,26 +75,27 @@ const section = props.under ? `/${props.under.split('/')[1]}` : ''
         <div class="px-col">
           <label class="flex items-center gap-2 rounded-pill bg-secondary px-4 py-3 focus-within:(outline outline-2 outline-offset-2 outline-foreground) lg:w-60 lg:py-2.5">
             <span class="i-ph-magnifying-glass h-4! w-4! shrink-0 text-secondary-muted-foreground" aria-hidden="true" />
-            <span class="sr-only">Search posts</span>
+            <span class="sr-only">{{ t.searchPosts }}</span>
             <input
               v-model="query"
               type="search"
-              placeholder="Search posts"
+              :placeholder="t.searchPosts"
               class="w-full bg-transparent text-[15px] leading-[1.4] outline-none placeholder:text-secondary-muted-foreground"
             >
           </label>
         </div>
-        <FilterTabs v-model="kind" :options="tabs" label="Filter writing by type" class="px-col" />
+        <FilterTabs v-model="kind" :options="tabs" :label="t.filterPosts" class="px-col" />
       </div>
 
       <article v-if="featured" class="col flex flex-col gap-3 pt-8 lg:gap-4 lg:pt-12">
         <RouterLink :to="featured.path" class="media block aspect-[2/1]" tabindex="-1" aria-hidden="true">
           <AppImage :src="featured.cover" alt="" class="h-full w-full object-cover" />
         </RouterLink>
-        <p class="flex items-center gap-3 pt-1 text-sm leading-[1.4] lg:gap-4 lg:text-[15px]">
-          <span class="font-medium">Post</span>
-          <span class="text-muted-foreground">{{ formatDate(featured.date, true) }}</span>
-          <span v-if="readTime(featured.duration)" class="text-muted-foreground">{{ readTime(featured.duration) }}</span>
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-sm leading-[1.4] lg:gap-x-4 lg:text-[15px]">
+          <span class="font-medium">{{ t.kinds.post }}</span>
+          <span class="text-muted-foreground">{{ formatDate(featured.date, lang, 'D MMM YYYY') }}</span>
+          <span v-if="readTime(featured.duration, t.minutes)" class="text-muted-foreground">{{ readTime(featured.duration, t.minutes) }}</span>
+          <PostLangs :langs="featured.langs" class="text-muted-foreground" />
         </p>
         <h2 :lang="featured.lang" class="text-[22px] font-medium leading-[1.25] tracking-[-0.02em] lg:text-[28px]">
           <RouterLink :to="featured.path" class="link">
@@ -100,7 +106,7 @@ const section = props.under ? `/${props.under.split('/')[1]}` : ''
           {{ featured.excerpt }}
         </p>
         <RouterLink :to="featured.path" class="link-arrow self-start py-2.5 lg:py-0">
-          Read post <span class="i-ph-arrow-right h-4! w-4!" aria-hidden="true" />
+          {{ t.readPost }} <span class="i-ph-arrow-right h-4! w-4!" aria-hidden="true" />
         </RouterLink>
       </article>
     </template>
@@ -115,7 +121,7 @@ const section = props.under ? `/${props.under.split('/')[1]}` : ''
         </ul>
       </section>
       <p v-if="!filtered.length" class="text-muted-foreground">
-        Nothing here yet.
+        {{ t.nothing }}
       </p>
     </div>
   </div>

@@ -1,15 +1,18 @@
 <script setup lang="ts">
+import { useLocalPath } from '~/logics/i18n'
+import { useMessages } from '~/messages'
 import { site } from '~/site'
 
-const nav = [
-  { label: 'Work', to: '/projects', match: /^\/projects/ },
-  { label: 'Experience', to: '/#experience' },
-  { label: 'Writing', to: '/posts', match: /^\/(?:posts|notes|poems)/ },
-  { label: 'Lab', to: '/lab', match: /^\/lab/ },
-]
+const t = useMessages()
+const local = useLocalPath()
+const nav = computed(() => [
+  { label: t.value.nav.work, to: local('/projects'), match: /^\/projects/ },
+  { label: t.value.nav.writing, to: local('/posts'), match: /^\/(?:posts|notes|poems)/ },
+  { label: t.value.nav.lab, to: local('/lab'), match: /^\/lab/ },
+])
 
 const route = useRoute()
-const current = (item: typeof nav[number]) => item.match?.test(route.path) ?? false
+const current = (item: typeof nav.value[number]) => item.match.test(route.path)
 
 // Mobile menu: a native modal <dialog> gives Esc-to-close and an inert page
 // behind it; main.css locks page scroll while it is open.
@@ -31,18 +34,19 @@ watch(useMediaQuery('(min-width: 1024px)'), desktop => desktop && closeMenu())
 
 <template>
   <header class="sticky top-0 z-10 bg-background print:static">
-    <div class="col flex items-center justify-between py-2.5 lg:py-7">
-      <RouterLink to="/" class="link text-base font-medium leading-[1.4]">
+    <div class="col flex items-center justify-between pb-1 pt-2.5 lg:pt-3">
+      <RouterLink :to="local('/')" class="group -ml-1 inline-flex items-center gap-2.5 rounded-lg p-1 text-lg font-medium leading-none tracking-[-0.02em]" :title="t.home">
+        <img src="/favicon.svg" alt="" width="36" height="36" class="h-9 w-9 transition-transform duration-150 group-hover:scale-105 dark:invert motion-reduce:transition-none">
         {{ site.name }}
       </RouterLink>
 
-      <div class="hidden items-center gap-4 lg:flex">
-        <nav aria-label="Main">
+      <div class="hidden items-center gap-3 lg:flex">
+        <nav :aria-label="t.nav.label">
           <ul class="flex items-center gap-1">
             <li v-for="item in nav" :key="item.to">
               <RouterLink
                 :to="item.to"
-                class="block rounded-pill px-3 py-1.5 text-[15px] leading-[1.4] transition-colors duration-150 hover:bg-secondary"
+                class="block rounded-pill px-3.5 py-2 text-[15px] leading-[1.4] transition-colors duration-150 hover:bg-secondary"
                 :class="current(item) && 'bg-secondary'"
                 :aria-current="current(item) ? 'page' : undefined"
               >
@@ -51,8 +55,10 @@ watch(useMediaQuery('(min-width: 1024px)'), desktop => desktop && closeMenu())
             </li>
           </ul>
         </nav>
-        <a :href="`mailto:${site.email}`" class="btn-primary btn-sm">Email me</a>
-        <ToggleTheme />
+        <div class="flex items-center gap-2">
+          <LanguageSwitch />
+          <ToggleTheme />
+        </div>
       </div>
 
       <button
@@ -62,28 +68,29 @@ watch(useMediaQuery('(min-width: 1024px)'), desktop => desktop && closeMenu())
         :aria-expanded="open"
         @click="openMenu"
       >
-        Menu <span class="i-ph-list h-4! w-4!" aria-hidden="true" />
+        {{ t.menu }} <span class="i-ph-list h-4! w-4!" aria-hidden="true" />
       </button>
     </div>
 
     <dialog
       id="mobile-menu"
       ref="menu"
-      aria-label="Menu"
+      :aria-label="t.menu"
       class="menu m-0 h-full max-h-none w-full max-w-none border-0 bg-background p-0 text-foreground"
       @close="open = false"
     >
       <div class="flex h-full flex-col">
         <div class="flex items-center justify-between px-5 py-2.5">
-          <RouterLink to="/" class="text-base font-medium leading-[1.4]" @click="closeMenu">
+          <RouterLink :to="local('/')" class="inline-flex items-center gap-2.5 text-lg font-medium leading-none tracking-[-0.02em]" @click="closeMenu">
+            <img src="/favicon.svg" alt="" width="36" height="36" class="h-9 w-9 dark:invert">
             {{ site.name }}
           </RouterLink>
-          <button type="button" class="btn-secondary px-4!" aria-label="Close menu" @click="closeMenu">
-            Close <span class="i-ph-x h-4! w-4!" aria-hidden="true" />
+          <button type="button" class="btn-secondary px-4!" :aria-label="t.closeMenu" @click="closeMenu">
+            {{ t.close }} <span class="i-ph-x h-4! w-4!" aria-hidden="true" />
           </button>
         </div>
 
-        <nav aria-label="Main" class="px-5 pt-8">
+        <nav :aria-label="t.nav.label" class="px-5 pt-8">
           <ul>
             <li v-for="item in nav" :key="item.to">
               <RouterLink
@@ -93,7 +100,7 @@ watch(useMediaQuery('(min-width: 1024px)'), desktop => desktop && closeMenu())
                 @click="closeMenu"
               >
                 {{ item.label }}
-                <span v-if="current(item)" class="text-sm font-normal text-muted-foreground">Current page</span>
+                <span v-if="current(item)" class="text-sm font-normal text-muted-foreground">{{ t.currentPage }}</span>
               </RouterLink>
             </li>
           </ul>
@@ -101,15 +108,16 @@ watch(useMediaQuery('(min-width: 1024px)'), desktop => desktop && closeMenu())
 
         <div class="mt-auto flex flex-col gap-4 px-5 pb-8">
           <div class="flex gap-2.5">
-            <a :href="`mailto:${site.email}`" class="btn-primary flex-1">Email me</a>
+            <a :href="`mailto:${site.email}`" class="btn-primary flex-1">{{ t.emailMe }}</a>
             <a :href="site.resume" target="_blank" rel="noopener" class="btn-secondary flex-1">
-              Resume <span class="i-ph-download-simple h-4! w-4!" aria-hidden="true" />
+              {{ t.resume }} <span class="i-ph-download-simple h-4! w-4!" aria-hidden="true" />
             </a>
           </div>
           <div class="flex items-center justify-between gap-2">
-            <ProfileLinks />
+            <LanguageSwitch />
             <ToggleTheme />
           </div>
+          <ProfileLinks />
         </div>
       </div>
     </dialog>

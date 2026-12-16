@@ -9,6 +9,11 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Leandro Peres</title>
     <script>
+      // Who reads Portuguese starts at the home page in Portuguese; every other address opens as it is
+      if (location.pathname === '/' && (localStorage.getItem('lang') || navigator.language).slice(0, 2) === 'pt')
+        location.replace(`/pt${location.search}${location.hash}`)
+    </script>
+    <script>
       ;(function () {
         const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'

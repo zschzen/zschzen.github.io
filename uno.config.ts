@@ -34,6 +34,10 @@ export default defineConfig({
       lg: '12px',
       pill: '9999px',
     },
+    media: {
+      coarse: '(pointer: coarse)',
+      forced: '(forced-colors: active)',
+    },
   },
   shortcuts: {
     'border-base': 'border-[#8884]',

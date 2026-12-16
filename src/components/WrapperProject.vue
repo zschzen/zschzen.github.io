@@ -1,11 +1,17 @@
 <script setup lang="ts">
 import type { Project } from '~/types'
 import { projectMedia, useProjects } from '~/logics/content'
+import { originalPath, useLang, useLocalPath } from '~/logics/i18n'
+import { useMessages } from '~/messages'
 
 // Case study layout for pages/projects/*.md (see wrapperComponent in vite.config.ts).
 const props = defineProps<{ frontmatter: Record<string, any> }>()
 
+const t = useMessages()
+const lang = useLang()
+const local = useLocalPath()
 const route = useRoute()
+const original = originalPath(route.path)
 const projects = useProjects()
 const i = projects.findIndex(p => p.path === route.path)
 const project: Project = projects[i] ?? { ...props.frontmatter, path: route.path, title: props.frontmatter.display || props.frontmatter.title }
@@ -19,8 +25,8 @@ const carousel = ref<{ playFirstVideo: () => void }>()
 <template>
   <article>
     <header class="col flex flex-col items-start gap-3 lg:gap-4">
-      <RouterLink to="/projects" class="link-arrow mt-3 py-3 lg:mt-10 lg:py-0">
-        <span class="i-ph-arrow-left h-4! w-4!" aria-hidden="true" /> All projects
+      <RouterLink :to="local('/projects')" class="link-arrow mt-3 py-3 lg:mt-10 lg:py-0">
+        <span class="i-ph-arrow-left h-4! w-4!" aria-hidden="true" /> {{ t.allProjects }}
       </RouterLink>
       <h1 class="h-display-lg pt-3 lg:pt-8">
         {{ project.title }}
@@ -30,7 +36,7 @@ const carousel = ref<{ playFirstVideo: () => void }>()
       </p>
       <div v-if="hasVideo || project.link" class="flex w-full flex-col gap-2.5 pt-2 sm:w-auto sm:flex-row">
         <button v-if="hasVideo" type="button" class="btn-primary flex-1 px-4! lg:flex-none lg:px-5!" @click="carousel?.playFirstVideo()">
-          Watch clip <span class="i-ph-play-fill h-4! w-4!" aria-hidden="true" />
+          {{ t.watchClip }} <span class="i-ph-play-fill h-4! w-4!" aria-hidden="true" />
         </button>
         <AppLink
           v-if="project.link"
@@ -38,7 +44,7 @@ const carousel = ref<{ playFirstVideo: () => void }>()
           :class="hasVideo ? 'btn-secondary' : 'btn-primary'"
           class="flex-1 px-4! lg:flex-none lg:px-5!"
         >
-          {{ project.linkLabel ?? 'Visit project' }} <span class="i-ph-arrow-up-right h-4! w-4!" aria-hidden="true" />
+          {{ project.linkLabel ?? t.visit }} <span class="i-ph-arrow-up-right h-4! w-4!" aria-hidden="true" />
         </AppLink>
       </div>
     </header>
@@ -54,19 +60,19 @@ const carousel = ref<{ playFirstVideo: () => void }>()
       </div>
     </dl>
 
-    <MediaCarousel v-if="media.length" ref="carousel" :items="media" :label="`${project.title} media`" class="pt-8 lg:pt-14" />
+    <MediaCarousel v-if="media.length" ref="carousel" :items="media" :label="t.media(project.title)" class="pt-8 lg:pt-14" />
 
     <div class="pt-14 lg:pt-24">
       <slot />
     </div>
 
     <div v-if="frontmatter.disableComments !== true" class="col mt-16 print:hidden">
-      <GiscusComments />
+      <GiscusComments v-bind="original === route.path ? {} : { thread: original.slice(1), lang }" />
     </div>
 
-    <nav v-if="next" aria-label="Next case study" class="col flex flex-col gap-3 pt-18 print:hidden lg:gap-4 lg:pt-30">
+    <nav v-if="next" :aria-label="t.nextCaseStudy" class="col flex flex-col gap-3 pt-18 print:hidden lg:gap-4 lg:pt-30">
       <p class="text-sm leading-[1.4] text-muted-foreground lg:text-[15px]">
-        Next case study
+        {{ t.nextCaseStudy }}
       </p>
       <RouterLink :to="next.path" class="group flex items-center gap-3.5 lg:gap-5">
         <ProjectThumb :project="next" class="h-[54px] w-24 shrink-0 rounded-md! lg:h-[90px] lg:w-40" />
