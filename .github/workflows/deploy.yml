@@ -38,6 +38,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # For GIFs and videos committed without their lighter formats; without it the site uses the original
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        continue-on-error: true
+
       - name: Build
         run: pnpm run build
 

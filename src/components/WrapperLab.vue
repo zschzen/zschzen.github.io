@@ -71,7 +71,7 @@ const links = computed(() => {
           aria-hidden="true"
           class="h-full w-full object-cover"
         />
-        <img v-else-if="media" :src="media.content" alt="" loading="lazy" class="h-full w-full object-cover">
+        <AppImage v-else-if="media" :src="media.content" alt="" loading="lazy" class="h-full w-full object-cover" />
       </span>
       <span class="flex flex-col">
         <span class="text-[15px] font-medium leading-[1.45] decoration-1 underline-offset-4 group-hover:underline">
@@ -116,7 +116,7 @@ const links = computed(() => {
             :autoplay="motionOk"
             class="max-h-[60dvh] w-full bg-black object-contain"
           />
-          <img v-else :src="media.content" :alt="frontmatter.title" class="max-h-[60dvh] w-full object-contain">
+          <AppImage v-else :src="media.content" :alt="frontmatter.title" class="max-h-[60dvh] w-full object-contain" />
         </div>
 
         <!-- The markdown body: already wrapped in `.prose` by vite.config.ts. -->

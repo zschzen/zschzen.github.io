@@ -112,7 +112,7 @@ onKeyStroke('Escape', (e: KeyboardEvent) => {
       <div absolute top-0 left-0 right-0 bottom-0 bg-black:50 z--1 />
 
       <img
-        :src="imageModel.src" :alt="imageModel.alt" :class="imageModel.className" max-w-screen max-h-screen w-full
+        :src="imageModel.currentSrc || imageModel.src" :alt="imageModel.alt" :class="imageModel.className" max-w-screen max-h-screen w-full
         h-full object-contain @click.stop
       >
 

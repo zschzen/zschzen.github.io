@@ -84,7 +84,7 @@ const section = props.under ? `/${props.under.split('/')[1]}` : ''
 
       <article v-if="featured" class="col flex flex-col gap-3 pt-8 lg:gap-4 lg:pt-12">
         <RouterLink :to="featured.path" class="media block aspect-[2/1]" tabindex="-1" aria-hidden="true">
-          <img :src="featured.cover" alt="" class="h-full w-full object-cover">
+          <AppImage :src="featured.cover" alt="" class="h-full w-full object-cover" />
         </RouterLink>
         <p class="flex items-center gap-3 pt-1 text-sm leading-[1.4] lg:gap-4 lg:text-[15px]">
           <span class="font-medium">Post</span>

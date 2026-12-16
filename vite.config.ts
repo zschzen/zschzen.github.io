@@ -35,6 +35,7 @@ import Exclude from 'vite-plugin-optimize-exclude'
 import SVG from 'vite-svg-loader'
 import { VueRouterAutoImports } from 'vue-router/unplugin'
 import VueRouter from 'vue-router/vite'
+import { makeVariants } from './scripts/img-compress.ts'
 import { slugify } from './scripts/slugify.ts'
 
 const promises: Promise<any>[] = []
@@ -56,6 +57,9 @@ export default defineConfig({
     ],
   },
   plugins: [
+    // A new image gets its lighter formats here, before anything reads src/images.json
+    { name: 'image-variants', buildStart: makeVariants },
+
     UnoCSS(),
 
     VueRouter({
@@ -101,6 +105,10 @@ export default defineConfig({
           ? ''
           : 'prose col slide-enter-content',
       headEnabled: true,
+      transforms: {
+        // Images offer their lighter formats; a <picture> written by hand already does
+        after: html => html.replace(/<picture[\s\S]*?<\/picture>|<img(\s(?:"[^"]*"|[^">])*)>/g, (tag, attributes) => attributes ? `<AppImage${attributes.replace(/\/$/, '')} />` : tag),
+      },
       // lab/data.ts reads title/category/link from these named exports
       exportFrontmatter: true,
       exposeFrontmatter: false,

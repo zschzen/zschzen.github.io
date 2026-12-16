@@ -35,10 +35,10 @@ function handleWheel(e: WheelEvent) {
     @wheel="handleWheel"
   >
     <div v-for="photo, idx in photos" :key="idx" :lang="photo.lang" class="group">
-      <img
+      <AppImage
         :src="photo.url" :alt="photo.text" :data-photo-index="idx" loading="lazy" w-full aspect-square object-cover cursor-zoom-in
         w-80 h-80 max-w-80 max-h-80 min-w-80 min-h-80
-      >
+      />
       <div class="group-hover:op100! transition-opacity duration-150" text-sm op70 mt2>
         {{ photo.text }}
       </div>

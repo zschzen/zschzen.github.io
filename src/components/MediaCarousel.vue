@@ -80,7 +80,7 @@ defineExpose({ playFirstVideo })
             />
           </template>
           <button v-else type="button" class="group relative block h-full w-full" :aria-label="`Play video: ${item.caption ?? item.alt ?? label}`" @click="playing = i">
-            <img v-if="item.poster" :src="item.poster" alt="" loading="lazy" class="h-full w-full object-cover">
+            <AppImage v-if="item.poster" :src="item.poster" alt="" loading="lazy" class="h-full w-full object-cover" />
             <video v-else :src="`${item.src}#t=0.1`" preload="metadata" muted playsinline tabindex="-1" class="pointer-events-none h-full w-full object-cover" />
             <span class="play-overlay transition-transform duration-150 group-hover:scale-105" aria-hidden="true">
               <span class="i-ph-play-fill h-5! w-5! lg:h-6! lg:w-6!" />
@@ -90,7 +90,7 @@ defineExpose({ playFirstVideo })
             </span>
           </button>
         </template>
-        <img v-else :src="item.src" :alt="item.alt ?? item.caption ?? ''" loading="lazy" class="h-full w-full object-cover">
+        <AppImage v-else :src="item.src" :alt="item.alt ?? item.caption ?? ''" loading="lazy" class="h-full w-full object-cover" />
       </li>
     </ul>
 

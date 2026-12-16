@@ -1,0 +1,286 @@
+{
+  "/assets/img/posts/basic-trigonometric/circle-point.gif": {
+    "name": "circle-point-dcb191e1",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/basic-trigonometric/pendulum-motion.gif": {
+    "name": "pendulum-motion-f4598376",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/basic-trigonometric/placement-movement.gif": {
+    "name": "placement-movement-d9c41efe",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/basic-trigonometric/pythagorean-theorem.png": {
+    "name": "pythagorean-theorem-948f7bfc",
+    "formats": [
+      "jxl",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/basic-trigonometric/soh-cah.png": {
+    "name": "soh-cah-4161bad2",
+    "formats": [
+      "jxl",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/basic-trigonometric/spiral-movement.gif": {
+    "name": "spiral-movement-58441dfa",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/basic-trigonometric/unit-circle.png": {
+    "name": "unit-circle-a4557858",
+    "formats": [
+      "webp"
+    ]
+  },
+  "/assets/img/posts/chip0u/header.gif": {
+    "name": "header-966d55d1",
+    "formats": [
+      "webp"
+    ]
+  },
+  "/assets/img/posts/easing/cover.gif": {
+    "name": "cover-00f513e9",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/game-of-life/header.gif": {
+    "name": "header-713d10f6",
+    "formats": [
+      "jxl",
+      "avif",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/physics/intro/header.png": {
+    "name": "header-820a3b70",
+    "formats": [
+      "webp"
+    ]
+  },
+  "/assets/img/posts/physics/newton/gallileo-on-the-tower-of-pisa-james-edwin-mcconnell.jpg": {
+    "name": "gallileo-on-the-tower-of-pisa-james-edwin-mcconnell-d35dff79",
+    "formats": [
+      "avif",
+      "jxl",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/physics/newton/summation.png": {
+    "name": "summation-9279fb70",
+    "formats": []
+  },
+  "/assets/img/posts/physics/newton_0.gif": {
+    "name": "newton-0-7bbe2960",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/sdf-primeiros-passos/header.gif": {
+    "name": "header-ea18e5e1",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/assets/img/posts/vector-math/cross.gif": {
+    "name": "cross-51509d47",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/avatar.webp": {
+    "name": "avatar-c1b1240d",
+    "formats": [
+      "avif",
+      "jxl",
+      "png"
+    ]
+  },
+  "/lab/2024-02-22.gif": {
+    "name": "2024-02-22-a5236dd6",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/lab/2025-03-14.jpeg": {
+    "name": "2025-03-14-04b1dceb",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/lab/2025-06-07.jpeg": {
+    "name": "2025-06-07-a348fe99",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/lab/2025-07-04.jpeg": {
+    "name": "2025-07-04-a89059d1",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/lab/2025-07-07.gif": {
+    "name": "2025-07-07-9d356683",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/lab/2025-08-13.png": {
+    "name": "2025-08-13-432675d9",
+    "formats": [
+      "webp"
+    ]
+  },
+  "/photos/p-2020-11-10-16-11-59-000-1.jpg": {
+    "name": "p-2020-11-10-16-11-59-000-1-72266103",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/photos/p-2025-06-30-11-34-50-388-1.jpg": {
+    "name": "p-2025-06-30-11-34-50-388-1-017533d1",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/photos/p-2025-06-30-11-34-50-389-1.jpg": {
+    "name": "p-2025-06-30-11-34-50-389-1-3552532d",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/photos/p-2025-06-30-11-34-50-395-1.jpg": {
+    "name": "p-2025-06-30-11-34-50-395-1-1677075d",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/photos/p-2025-06-30-11-34-50-395-2.jpg": {
+    "name": "p-2025-06-30-11-34-50-395-2-45d2dfed",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  },
+  "/photos/p-2025-06-30-11-36-12-896-1.jpg": {
+    "name": "p-2025-06-30-11-36-12-896-1-d7c287f6",
+    "formats": [
+      "avif",
+      "jxl",
+      "webp"
+    ]
+  },
+  "/projects/free-breeze.webp": {
+    "name": "free-breeze-c885fd32",
+    "formats": [
+      "avif",
+      "webp",
+      "png"
+    ]
+  },
+  "/projects/kwartz/cover.webp": {
+    "name": "cover-91e7d50f",
+    "formats": [
+      "avif",
+      "webp",
+      "png"
+    ]
+  },
+  "/projects/kwartz/gameover.webp": {
+    "name": "gameover-22609c20",
+    "formats": [
+      "avif",
+      "webp",
+      "png"
+    ]
+  },
+  "/projects/kwartz/gameplay.webp": {
+    "name": "gameplay-94f9869c",
+    "formats": [
+      "avif",
+      "webp",
+      "png"
+    ]
+  },
+  "/projects/kwartz/map.webp": {
+    "name": "map-dc74a6db",
+    "formats": [
+      "avif",
+      "webp",
+      "png"
+    ]
+  },
+  "/projects/kwartz/trailer.webp": {
+    "name": "trailer-56a8b449",
+    "formats": [
+      "avif",
+      "png"
+    ]
+  },
+  "/projects/kwartz/upgrades.webp": {
+    "name": "upgrades-2d18d142",
+    "formats": [
+      "avif",
+      "webp",
+      "png"
+    ]
+  },
+  "/projects/robots-fight-at-night.webp": {
+    "name": "robots-fight-at-night-34b9f8c3",
+    "formats": [
+      "avif",
+      "webp",
+      "png"
+    ]
+  },
+  "/projects/simulador-arduino/sketch.webp": {
+    "name": "sketch-e3182062",
+    "formats": [
+      "avif",
+      "png"
+    ]
+  },
+  "/projects/simulador-arduino/wiring.webp": {
+    "name": "wiring-f54a90f2",
+    "formats": [
+      "avif",
+      "png"
+    ]
+  },
+  "https://github.com/SOHNE/Dura2D/raw/main/res/dura2d.gif": {
+    "name": "dura2d-ecadaf7b",
+    "formats": [
+      "avif",
+      "webp"
+    ]
+  }
+}

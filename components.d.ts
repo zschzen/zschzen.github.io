@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppImage: typeof import('./src/components/AppImage.vue')['default']
     AppLink: typeof import('./src/components/AppLink.vue')['default']
     Background: typeof import('./src/components/Background.vue')['default']
     Dura2D: typeof import('./src/components/icons/Dura2D.vue')['default']
