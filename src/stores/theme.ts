@@ -23,17 +23,21 @@ export function toggleDark(event: MouseEvent) {
     Math.max(x, innerWidth - x),
     Math.max(y, innerHeight - y),
   )
+  // Between two pixels of the screen, Firefox rounds each line of text one way in the page and another in the
+  // transition's layers, and some of them jump by a pixel
+  window.scrollTo({ top: Math.round(scrollY * devicePixelRatio) / devicePixelRatio, behavior: 'instant' })
   const transition = document.startViewTransition(async () => {
     isDark.value = !isDark.value
     await nextTick()
   })
+  let circle: Animation | undefined
   transition.ready
     .then(() => {
       const clipPath = [
         `circle(0px at ${x}px ${y}px)`,
         `circle(${endRadius}px at ${x}px ${y}px)`,
       ]
-      document.documentElement.animate(
+      circle = document.documentElement.animate(
         {
           clipPath: isDark.value
             ? [...clipPath].reverse()
@@ -49,4 +53,6 @@ export function toggleDark(event: MouseEvent) {
         },
       )
     })
+  // Held by `fill`, it would clip the same layer of the next transition from its start
+  transition.finished.finally(() => circle?.cancel())
 }
