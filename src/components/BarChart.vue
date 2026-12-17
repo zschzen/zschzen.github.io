@@ -284,25 +284,28 @@ onBeforeUnmount(() => {
     <div v-if="subtitle" class="bar-chart-note text-[12px] leading-[1.5] text-secondary-muted-foreground">
       {{ subtitle }}
     </div>
-    <table :class="failed ? 'mt-4 w-full text-left' : 'sr-only'">
-      <tbody>
-        <template v-for="group in lists" :key="group.heading">
-          <tr v-if="group.heading">
-            <th colspan="2" scope="rowgroup" class="pb-1 pt-3 font-medium">
-              {{ group.heading }}
-            </th>
-          </tr>
-          <tr v-for="bar in group.bars" :key="bar.label">
-            <th scope="row" class="py-1 pr-4 font-normal">
-              {{ bar.label }}
-            </th>
-            <td class="py-1 text-right tabular-nums">
-              {{ format(bar.value) + unit }}
-            </td>
-          </tr>
-        </template>
-      </tbody>
-    </table>
+    <!-- A table grows to its content whatever its width, so .sr-only goes on a box around it -->
+    <div :class="failed ? 'mt-4' : 'sr-only'">
+      <table class="w-full text-left">
+        <tbody>
+          <template v-for="group in lists" :key="group.heading">
+            <tr v-if="group.heading">
+              <th colspan="2" scope="rowgroup" class="pb-1 pt-3 font-medium">
+                {{ group.heading }}
+              </th>
+            </tr>
+            <tr v-for="bar in group.bars" :key="bar.label">
+              <th scope="row" class="py-1 pr-4 font-normal">
+                {{ bar.label }}
+              </th>
+              <td class="py-1 text-right tabular-nums">
+                {{ format(bar.value) + unit }}
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
   </figure>
 </template>
 
