@@ -500,7 +500,7 @@ onBeforeUnmount(() => {
     <!-- The title and its signs are as tall as the switch, and the edges are those of the bars below -->
     <header class="flex items-center justify-between gap-3 py-2 pl-3.5 pr-2">
       <div class="min-w-0 flex flex-1 flex-col gap-1">
-        <span class="text-base font-medium leading-[1.3]">{{ title }}</span>
+        <span class="text-base font-medium leading-[1.3] text-balance">{{ title }}</span>
         <div v-if="inputs.length" class="joguin-inputs flex flex-wrap gap-x-4 gap-y-1 -ml-[3px]" role="list" :aria-label="t.inputs">
           <span v-for="{ by, icon, label: effect } in inputs" :key="effect" class="sign" role="listitem" :title="`${by.map(nameOf).join(', ')}: ${effect}`">
             <span class="sr-only">{{ by.map(nameOf).join(', ') }}: {{ effect }}</span>
@@ -511,7 +511,9 @@ onBeforeUnmount(() => {
               </template>
               <span v-else class="h-4.5 min-w-4.5 inline-flex items-center justify-center border border-current rounded-[5px] px-1 text-[11px] font-mono leading-none media-coarse:hidden" aria-hidden="true">{{ nameOf(input) }}</span>
             </template>
-            <span class="icon-md text-secondary-foreground" :class="icon" aria-hidden="true" />
+            <!-- A finger gets no tooltip, so there the effect goes in words -->
+            <span class="icon-md text-secondary-foreground media-coarse:hidden" :class="icon" aria-hidden="true" />
+            <span class="hidden text-[13px] leading-[18px] media-coarse:inline" aria-hidden="true">{{ effect }}</span>
           </span>
         </div>
       </div>
@@ -532,26 +534,32 @@ onBeforeUnmount(() => {
     </header>
 
     <div v-show="showScreen" class="overflow-hidden rounded-md bg-background text-foreground">
-      <!-- The scene has the colours of the cartridge in both themes; landscape keeps it no taller than the visible height -->
-      <div ref="screen" class="joguin-screen theme-dark relative mx-auto w-[min(100%,calc((100svh-16px)*480/272))] text-foreground" :data-fresh="phase === 'done' ? 'ok' : phase === 'warning' ? 'warn' : phase === 'error' ? 'error' : undefined">
-        <!-- A finger moving sideways plays, moving up and down still scrolls the page -->
-        <canvas
-          :id="`joguin-${id}`" :key="`canvas-${canvasKey}`" ref="canvas" width="480" height="272" :tabindex="joguin ? 0 : -1" role="application"
-          class="aspect-[480/272] block h-auto w-full cursor-crosshair select-none touch-pan-y focus-visible:outline-offset-[-2px]!"
-          :aria-label="[title, description].filter(Boolean).join('. ')"
-        />
-        <!-- A large target for the pointer; the keyboard and screen readers have the same in the play button below -->
-        <div v-if="!joguin" data-export="drop" class="absolute inset-0 bg-background" :class="started ? 'cursor-progress' : 'cursor-pointer'" :title="started ? undefined : t.preview" aria-hidden="true" @click="open">
-          <AppImage v-if="cart.still" :src="cart.still" :animated="cart.loop" alt="" loading="lazy" width="480" height="272" class="absolute inset-0 m-0! h-full w-full op60 [image-rendering:pixelated]" />
-          <!-- The loop is a recording and looks like the scene: the dimmed picture and this mark go away when the real one runs -->
-          <span v-if="cart.loop" class="badge-overlay bottom-auto! left-2.5! top-2.5! motion-reduce:hidden"><span class="i-ph-gif-bold h-5! w-5!" /></span>
-        </div>
-        <div v-if="failure" data-export="drop" class="pointer-events-none absolute inset-x-0 bottom-3 mx-auto max-w-9/10 w-max rounded-md bg-background px-3 py-2 text-center" role="alert">
-          {{ failure }}
+      <!-- The scene has the colours of the cartridge in both themes; landscape keeps it no taller than what the site header leaves visible -->
+      <div class="bg-scene">
+        <div ref="screen" class="joguin-screen theme-dark relative mx-auto w-[min(100%,calc((100svh-112px)*480/272))] text-foreground" :data-fresh="phase === 'done' ? 'ok' : phase === 'warning' ? 'warn' : phase === 'error' ? 'error' : undefined">
+          <!-- A finger moving sideways plays, moving up and down still scrolls the page -->
+          <canvas
+            :id="`joguin-${id}`" :key="`canvas-${canvasKey}`" ref="canvas" width="480" height="272" :tabindex="joguin ? 0 : -1" role="application"
+            class="aspect-[480/272] block h-auto w-full cursor-crosshair select-none touch-pan-y focus-visible:outline-offset-[-2px]!"
+            :aria-label="[title, description].filter(Boolean).join('. ')"
+          />
+          <!-- A large target for the pointer; the keyboard and screen readers have the same in the play button below -->
+          <div v-if="!joguin" data-export="drop" class="absolute inset-0 bg-background" :class="started ? 'cursor-progress' : 'cursor-pointer'" :title="started ? undefined : t.preview" aria-hidden="true" @click="open">
+            <AppImage v-if="cart.still" :src="cart.still" :animated="cart.loop" alt="" loading="lazy" width="480" height="272" class="absolute inset-0 m-0! h-full w-full op60 [image-rendering:pixelated]" />
+            <!-- The loop is a recording and looks like the scene: the dimmed picture and this mark go away when the real one runs -->
+            <span v-if="cart.loop" class="badge-overlay bottom-auto! left-2.5! top-2.5! motion-reduce:hidden"><span class="i-ph-gif-bold h-5! w-5!" /></span>
+          </div>
+          <div v-if="failure" data-export="drop" class="pointer-events-none absolute inset-x-0 bottom-3 mx-auto max-w-9/10 w-max rounded-md bg-background px-3 py-2 text-center" role="alert">
+            {{ failure }}
+          </div>
         </div>
       </div>
       <!-- Explains the colours of the scene, so it continues the screen: same ground, no gap -->
-      <div v-if="Object.keys(legend).length" class="joguin-legend theme-dark grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#ffffff1f] bg-scene px-3.5 py-2.5 text-[13px] text-foreground leading-[18px] @[461px]:flex @[461px]:flex-wrap @[461px]:gap-x-5" role="list" :aria-label="t.legend">
+      <!-- Narrow: an even number makes two full columns; an odd one would leave a hole there, so it flows -->
+      <div
+        v-if="Object.keys(legend).length" class="joguin-legend theme-dark gap-x-3 gap-y-1.5 border-t border-[#ffffff1f] bg-scene px-3.5 py-2.5 text-[13px] text-foreground leading-[18px] @[461px]:flex @[461px]:flex-wrap @[461px]:gap-x-5"
+        :class="Object.keys(legend).length % 2 ? 'flex flex-wrap' : 'grid grid-cols-2'" role="list" :aria-label="t.legend"
+      >
         <span v-for="(meaning, color) in legend" :key="color" class="inline-flex min-w-0 items-center gap-2" role="listitem">
           <span class="h-[9px] w-[9px] shrink-0 rounded-full [forced-color-adjust:none]" :style="{ background: color }" aria-hidden="true" />{{ meaning }}
         </span>
@@ -565,8 +573,8 @@ onBeforeUnmount(() => {
             <span class="i-ph-stop-fill icon-md" aria-hidden="true" />
           </button>
         </div>
-        <!-- Narrow: the file button shares the first row with play and stop, and the actions get the next one whole -->
-        <div v-if="Object.keys(actions).length" class="joguin-actions order-1 w-full control-group @[461px]:order-none @[461px]:w-auto" role="group" :aria-label="t.actions">
+        <!-- The actions take what play and the file button leave; under 300px they get a row of their own -->
+        <div v-if="Object.keys(actions).length" class="joguin-actions order-1 w-full control-group @[300px]:order-none @[300px]:w-auto @[300px]:flex-1 @[461px]:flex-none" role="group" :aria-label="t.actions">
           <button
             v-for="(label, action) in actions" :key="action" :data-action="action" type="button" class="flex-1 btn-control-ghost @[461px]:flex-none"
             :disabled="!joguin || !playing || !(action.includes(':') || routines.includes(action))" :title="playing ? undefined : t.needsPlay" @click="joguin?.act(action)"
@@ -576,39 +584,43 @@ onBeforeUnmount(() => {
         </div>
         <!-- About the file and not the scene: away from the controls, in the corner -->
         <button
-          data-export="drop" type="button" class="joguin-export ml-auto btn-control-ghost" :disabled="stale" :aria-disabled="exporting === 'busy'"
+          data-export="drop" type="button" class="joguin-export ml-auto min-w-9 px-0 media-coarse:min-w-11 btn-control-ghost @[461px]:px-3.5" :disabled="stale" :aria-disabled="exporting === 'busy'"
           :aria-label="stale ? t.exportStale : t.exportHint" :title="stale ? t.exportStale : exportNote || t.exportHint" @click="exportPage"
         >
-          <span class="icon-md" :class="exporting === 'idle' ? 'i-ph-download-simple-bold' : phaseIcon[exporting]" aria-hidden="true" />HTML
+          <span class="icon-md" :class="exporting === 'idle' ? 'i-ph-download-simple-bold' : phaseIcon[exporting]" aria-hidden="true" /><span class="sr-only @[461px]:not-sr-only">HTML</span>
         </button>
         <span data-export="drop" class="sr-only" role="status">{{ exportNote }}</span>
       </div>
     </div>
 
     <div v-show="showCode" data-export="drop" class="joguin-code overflow-hidden rounded-md bg-$bar text-foreground">
-      <!-- Narrow: the controls get their own line above the tab, so nothing is squeezed -->
-      <div class="relative flex flex-wrap items-center gap-0.5 border-b border-$line py-2 pr-2 @[461px]:flex-nowrap @[461px]:gap-1">
-        <span class="joguin-tab mt-1 px-3 pb-2.5 pt-2 text-[13px] font-mono leading-[18px] @[461px]:mt-0 @[461px]:px-4 @[461px]:pb-[11px] @[461px]:pt-2.5">
+      <!-- Under 300px the controls get their own line above the tab, so nothing is squeezed -->
+      <div class="relative flex flex-wrap items-center gap-0.5 border-b border-$line py-2 pr-2 @[300px]:flex-nowrap @[461px]:gap-1">
+        <span class="joguin-tab mt-1 px-3 pb-2.5 pt-2 text-[13px] font-mono leading-[18px] @[300px]:mt-0 @[461px]:px-4 @[461px]:pb-[11px] @[461px]:pt-2.5">
           <span class="min-w-0 truncate">{{ cart.file }}</span>
           <span v-if="edited" class="joguin-edited ml-2 h-[7px] w-[7px] shrink-0 rounded-full bg-accent" role="img" :aria-label="t.edited" />
         </span>
         <span class="sr-only" role="status">{{ status }}</span>
-        <div class="order--1 w-full flex shrink-0 flex-wrap items-center justify-end gap-0.5 @[461px]:order-none @[461px]:w-auto @[461px]:flex-nowrap @[461px]:gap-1">
+        <div class="order--1 w-full flex shrink-0 flex-wrap items-center justify-end gap-0.5 @[300px]:order-none @[300px]:w-auto @[300px]:flex-nowrap @[461px]:gap-1">
           <!-- The download's longer labels need the room of the counters; the editor still underlines each problem -->
-          <div class="shrink-0 items-center @[461px]:gap-0.5" :class="downloaded ? 'flex' : 'hidden @[381px]:flex'">
+          <div class="shrink-0 items-center @[461px]:gap-0.5" :class="downloaded ? 'flex' : 'hidden @[461px]:flex'">
             <button
               v-for="{ severity, count, name: counter, icon, color } in [
                 { severity: 'error' as const, count: problems.errors, name: t.errorCount(problems.errors), icon: 'i-ph-x-circle-fill', color: 'text-error' },
                 { severity: 'warning' as const, count: problems.warnings, name: t.warningCount(problems.warnings), icon: 'i-ph-warning-fill', color: 'text-warn' },
               ]"
               :key="severity" type="button" class="w-9 gap-1 px-0 text-xs text-secondary-muted-foreground leading-none media-coarse:w-11 btn-control-ghost enabled:text-secondary-foreground"
+              :class="!count && 'hidden @[461px]:inline-flex'"
               :disabled="!count || !editor" :aria-label="counter" :title="counter" @click="goToProblem(severity)"
             >
               <span class="h-4! w-4! shrink-0 media-forced:text-current!" :class="[icon, count && editor && color]" aria-hidden="true" />
               <span class="tabular-nums">{{ count }}</span>
             </button>
           </div>
-          <button v-if="edited" type="button" class="w-9 px-0 media-coarse:w-11 btn-control-ghost" :title="t.restore" :aria-label="t.restore" :disabled="phase === 'busy'" @click="restore">
+          <button
+            v-if="edited" type="button" class="w-9 px-0 media-coarse:w-11 btn-control-ghost"
+            :class="(downloading || (confirming && !downloaded)) && 'hidden @[461px]:inline-flex'" :title="t.restore" :aria-label="t.restore" :disabled="phase === 'busy'" @click="restore"
+          >
             <span class="i-ph-arrow-counter-clockwise icon-md" aria-hidden="true" />
           </button>
           <!-- Leaving both buttons takes the question back -->
@@ -639,8 +651,8 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <div class="relative border border-t-0 border-$line last:overflow-hidden last:rounded-b-md">
-        <!-- iOS zooms a field whose text is under 16px on focus -->
-        <div ref="host" class="joguin-editor h-[clamp(180px,55svh,420px)] bg-$code text-[13px] media-coarse:text-[16px]" />
+        <!-- iOS zooms a field whose text is under 16px on focus. Shorter under a finger, which needs page around it to scroll past -->
+        <div ref="host" class="joguin-editor h-[clamp(180px,55svh,420px)] media-coarse:h-[clamp(180px,45svh,420px)] bg-$code text-[13px] media-coarse:text-[16px]" />
       </div>
       <div
         v-if="messages" class="max-h-40 overflow-auto whitespace-pre-wrap border border-t-0 border-$line rounded-b-md bg-$code px-3.5 py-3 text-xs font-mono"

@@ -73,7 +73,7 @@ export default defineConfig({
     'btn-control': 'inline-flex shrink-0 items-center justify-center gap-1.5 min-h-9 rounded-pill px-3.5 py-1.5 text-sm font-medium leading-5 text-secondary-foreground transition-colors duration-150 disabled:op45 aria-disabled:cursor-progress media-coarse:min-h-11 motion-reduce:transition-none media-forced:(border border-[ButtonText])',
     'btn-control-ghost': 'btn-control hover:enabled:bg-secondary-hover',
     'btn-control-primary': 'btn-control bg-primary text-primary-foreground hover:op90',
-    'btn-control-icon': 'w-12 px-0!',
+    'btn-control-icon': 'w-12 px-0! media-coarse:w-11',
     'icon-md': 'h-4.5! w-4.5! shrink-0',
     'control-group': 'flex flex-wrap gap-0.5 max-w-full rounded-[22px] bg-secondary p-[3px]',
     'sign': 'inline-flex items-center gap-1.5 text-secondary-muted-foreground',
