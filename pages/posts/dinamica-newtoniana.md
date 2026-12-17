@@ -184,12 +184,12 @@ A _diferenciação_ está associada à noção de `diferença`, capturando a tax
 
 A integração pode ser visualizada geometricamente como a área sob uma curva em um gráfico. Para ilustrar, examinemos a relação entre velocidade e posição. Quando a velocidade é constante, a **variação na posição é calculada pelo produto da velocidade pelo tempo decorrido**. Esta relação é representada graficamente pela área da região sombreada no gráfico abaixo.
 
-<img src="/assets/img/posts/physics/newton/integral1.svg" alt="Visualização Gráfico Velocidade Constante" width="400">
+<img loading="lazy" src="/assets/img/posts/physics/newton/integral1.svg" alt="Visualização Gráfico Velocidade Constante" width="400">
 _Velocidade constante (linha azul) e variação na posição (área sombreada)._
 
 Se traçarmos o gráfico da área, ele ficará assim. Este é o gráfico da integral da velocidade, que representa a mudança na posição ao longo do tempo. Quando a velocidade é constante, o gráfico da posição se torna uma linha reta.
 
-<img src="/assets/img/posts/physics/newton/integral2.svg" alt="Visualização Gráfico Velocidade ao longo do tempo" width="400">
+<img loading="lazy" src="/assets/img/posts/physics/newton/integral2.svg" alt="Visualização Gráfico Velocidade ao longo do tempo" width="400">
 _Posição ao longo do tempo com velocidade constante (linha vermelha)._
 
 Pode não ser tão óbvio quando o gráfico não é reto. Mas se você imaginar que a forma consiste em muitas faixas retangulares estreitas, você pode aproximar sua área. **Integração é o acúmulo de mudança ao longo do tempo**. Você pode pensar em cada faixa como uma aproximação do efeito da velocidade em um curto período de tempo. Ao somar as áreas de todas as faixas, você pode encontrar a quantidade total de mudança.
@@ -307,7 +307,7 @@ Um dos exemplos mais comuns de força na natureza é a gravidade. **Todos os obj
 </div>
 
 > [!TIP]
-> <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Pisa_experiment.png" alt="Galileo Galilei" style="float: right; margin: 0 1rem 1rem 0; width: 400;">
+> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Pisa_experiment.png" alt="Galileo Galilei" style="float: right; margin: 0 1rem 1rem 0; width: 400;">
 > Você sabia que **objetos de diferentes massas caem na mesma velocidade no vácuo**?
 > Esse fenômeno, inicialmente teorizado por Galileu Galilei no _século XVII_, ocorre porque a aceleração gravitacional é a mesma para todos os objetos, independentemente de sua massa. [Galilei desafiou a crença aristotélica](https://web.archive.org/web/20240906181531/http://penta3.ufrgs.br/fisica/QuedaCorpos/index.html), que predominou por mais de dois milênios e afirmava que objetos mais pesados cairiam mais rápido. Embora a força gravitacional seja proporcional à massa de cada objeto, a inércia (_resistência à aceleração_) também aumenta proporcionalmente, resultando na mesma aceleração para todos os corpos em queda livre no vácuo.
 

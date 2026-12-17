@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MediaItem } from '~/types'
+import { useNear } from '~/logics/near'
 import { useMessages } from '~/messages'
 
 const props = defineProps<{ items: MediaItem[], label: string }>()
@@ -11,6 +12,8 @@ const atEnd = ref(false)
 // Video slides show a still with a play button until clicked; never autoplay.
 const playing = ref<number>()
 const motion = usePreferredReducedMotion()
+// A video has no loading="lazy": without a poster, its file waits until the carousel is within a screen of the reader.
+const near = useNear(rail)
 
 // Distance between slide starts: slide width + flex gap.
 function step() {
@@ -83,7 +86,7 @@ defineExpose({ playFirstVideo })
           </template>
           <button v-else type="button" class="group relative block h-full w-full" :aria-label="`${t.playVideo}: ${item.caption ?? item.alt ?? label}`" @click="playing = i">
             <AppImage v-if="item.poster" :src="item.poster" alt="" loading="lazy" class="h-full w-full object-cover" />
-            <video v-else :src="`${item.src}#t=0.1`" preload="metadata" muted playsinline tabindex="-1" class="pointer-events-none h-full w-full object-cover" />
+            <video v-else :src="near ? `${item.src}#t=0.1` : undefined" preload="metadata" muted playsinline tabindex="-1" class="pointer-events-none h-full w-full object-cover" />
             <span class="play-overlay transition-transform duration-150 group-hover:scale-105" aria-hidden="true">
               <span class="i-ph-play-fill h-5! w-5! lg:h-6! lg:w-6!" />
             </span>

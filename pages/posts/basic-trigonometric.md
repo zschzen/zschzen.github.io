@@ -22,7 +22,7 @@ At the end, you will be able to:
 
 ### Pythagorean Theorem
 
-<img src="/assets/img/posts/basic-trigonometric/pythagorean-theorem.png" alt="Pythagorean Theorem" style="float: left; margin: 0 1rem 1rem 0; width: 50%;">
+<img loading="lazy" src="/assets/img/posts/basic-trigonometric/pythagorean-theorem.png" alt="Pythagorean Theorem" style="float: left; margin: 0 1rem 1rem 0; width: 50%;">
 
 Before we start discussing the **$\sin$** and **$\cos$** functions, it’s useful to understand the [**Pythagorean Theorem**](https://en.wikipedia.org/wiki/Pythagorean_theorem). This theorem relates the lengths of the sides of a right triangle. It states that the square of the hypotenuse (the side opposite the right angle) is equal to the sum of the squares of the other two sides. **$a^2 + b^2 = c^2$**
 
@@ -30,7 +30,7 @@ With a strong bases on the theorem, we can get a better understanding of the rel
 
 ### Sine and Cosine
 
-<img src="/assets/img/posts/basic-trigonometric/soh-cah.png" alt="SohCah" style="float: right; margin: 0 1rem 1rem 0; width: 50%;">
+<img loading="lazy" src="/assets/img/posts/basic-trigonometric/soh-cah.png" alt="SohCah" style="float: right; margin: 0 1rem 1rem 0; width: 50%;">
 
 The **sine** and **cosine** functions are defined as the ratios of the sides of a right triangle. In trigonometry, an angle is often represented by the Greek letter **$\theta$** (theta). When we talk about the **sine** and **cosine** functions, we refer to the angles within a right triangle.
 
@@ -67,7 +67,7 @@ The following image shows a unit circle. A unit circle is a circle with a radius
 
 ![Unit Circle](/assets/img/posts/basic-trigonometric/unit-circle.png)
 
-<img src="/assets/img/posts/basic-trigonometric/circle-point.gif" alt="Unit Circle" style="float: left; margin: 0 1rem 1rem 0; width: 50%;">
+<img loading="lazy" src="/assets/img/posts/basic-trigonometric/circle-point.gif" alt="Unit Circle" style="float: left; margin: 0 1rem 1rem 0; width: 50%;">
 
 If we place a point on the unit circle and draw a line from the origin to that point, we can see that the line forms an angle $\theta$ with the positive x-axis.
 
@@ -264,7 +264,7 @@ void Update()
 
 ### Pendulum motion
 
-<img src="/assets/img/posts/basic-trigonometric/pendulum-motion.gif" alt="Pendulum" style="float: right; margin: 0 1rem 1rem 0; width: 40%;">
+<img loading="lazy" src="/assets/img/posts/basic-trigonometric/pendulum-motion.gif" alt="Pendulum" style="float: right; margin: 0 1rem 1rem 0; width: 40%;">
 
 The logic behind this motion simulation involves defining the pendulum's starting position using an angle in degrees and setting a range for how far it swings from the center.
 
@@ -321,7 +321,7 @@ private void Update()
 
 The final result is shown in the animation below:
 
-<img src="/assets/img/posts/basic-trigonometric/spiral-movement.gif" alt="Spiral motion" width="30%">
+<img loading="lazy" src="/assets/img/posts/basic-trigonometric/spiral-movement.gif" alt="Spiral motion" width="30%">
 
 ## Conclusion
 

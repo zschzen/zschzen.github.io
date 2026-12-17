@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useProjects } from '~/logics/content'
 import { useSiteLang } from '~/logics/i18n'
+import { useNear } from '~/logics/near'
 import { formatDate } from '~/logics/utils'
 import { useMessages } from '~/messages'
 
@@ -18,15 +19,17 @@ const category = computed(() => t.value.categories[props.frontmatter.category] ?
 const video = ref<HTMLVideoElement>()
 const motionOk = useMediaQuery('(prefers-reduced-motion: no-preference)')
 
-// Clips loop only while visible, and never with reduced motion.
-useIntersectionObserver(video, ([entry]) => {
-  if (!video.value)
-    return
-  if (entry?.isIntersecting && motionOk.value)
-    video.value.play().catch(() => {})
+// A video has no loading="lazy", so the file waits until the clip is within a screen of the reader.
+const near = useNear(video)
+const visible = useElementVisibility(video)
+
+// Clips loop only while visible, and never with reduced motion. After the render: a src set later would stop the play.
+watchEffect(() => {
+  if (near.value && visible.value && motionOk.value)
+    video.value?.play().catch(() => {})
   else
-    video.value.pause()
-})
+    video.value?.pause()
+}, { flush: 'post' })
 
 const dialog = ref<HTMLDialogElement>()
 // Mounts the full-size clip only while the dialog is open.
@@ -68,7 +71,7 @@ const links = computed(() => {
         <video
           v-if="media?.type === 'video'"
           ref="video"
-          :src="`${media.content}#t=0.1`"
+          :src="near ? `${media.content}#t=0.1` : undefined"
           preload="metadata"
           loop
           muted
