@@ -178,6 +178,13 @@ declare module 'vue-router/auto-routes' {
       { slug: ParamValue<false> },
       | never
     >,
+    '/posts/cacando-gargalos.en': RouteRecordInfo<
+      '/posts/cacando-gargalos.en',
+      '/posts/hunting-bottlenecks',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/index.pt': RouteRecordInfo<
       '/posts/index.pt',
       '/posts/pt',
@@ -202,13 +209,6 @@ declare module 'vue-router/auto-routes' {
     '/posts/cacando-gargalos': RouteRecordInfo<
       '/posts/cacando-gargalos',
       '/posts/cacando-gargalos',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/posts/cacando-gargalos.en': RouteRecordInfo<
-      '/posts/cacando-gargalos.en',
-      '/posts/cacando-gargalos/en',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -835,6 +835,14 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | 'slug'
     }
+    'pages/posts/cacando-gargalos.en.md': {
+      routes:
+        | '/posts/cacando-gargalos.en'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/posts/index.pt.md': {
       routes:
         | '/posts/index.pt'
@@ -862,14 +870,6 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/cacando-gargalos.md': {
       routes:
         | '/posts/cacando-gargalos'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'pages/posts/cacando-gargalos.en.md': {
-      routes:
-        | '/posts/cacando-gargalos.en'
       views:
         | never
       pathParamNames:
