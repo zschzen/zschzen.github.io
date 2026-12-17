@@ -11,7 +11,7 @@ const t = useMessages()
 const lang = useLang()
 const local = useLocalPath()
 const route = useRoute()
-const original = originalPath(route.path)
+const original = originalPath(route)
 const projects = useProjects()
 const i = projects.findIndex(p => p.path === route.path)
 const project: Project = projects[i] ?? { ...props.frontmatter, path: route.path, title: props.frontmatter.display || props.frontmatter.title }

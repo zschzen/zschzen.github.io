@@ -17,7 +17,7 @@ const lang = useSiteLang()
 const local = useLocalPath()
 const route = useRoute()
 const versions = useVersions()
-const original = originalPath(route.path)
+const original = originalPath(route)
 const content = ref<HTMLDivElement>()
 
 // Render ```mermaid blocks client-side (vite-ssg has no DOM).

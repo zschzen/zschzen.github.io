@@ -86,6 +86,13 @@ export default defineConfig({
 
         if (path.endsWith('.md')) {
           const { data } = matter(fs.readFileSync(path, 'utf-8'))
+          // A translation remembers the page it translates, and `slug` gives it an address in its own language
+          if (/\.[a-z]{2}\.md$/.test(path)) {
+            const page = route.fullPath.replace(/\/[a-z]{2}$/, '') || '/'
+            route.addToMeta({ original: page })
+            if (data.slug)
+              route.path = `${dirname(page)}/${data.slug}`
+          }
           // A translated project says only what changes with the language: the rest, media included, comes from the original
           const original = path.replace(/\.[a-z]{2}\.md$/, '.md')
           if (original !== path && path.includes('/pages/projects/')) {

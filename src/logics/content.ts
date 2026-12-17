@@ -13,7 +13,7 @@ const startYear = (p: Project) => Number.parseInt(String(p.year ?? 0)) || 0
 export function useProjects(): Project[] {
   const lang = useSiteLang().value
   const routes = useRouter().getRoutes()
-  return routes.filter(r => r.path.startsWith('/projects/') && r.meta.frontmatter && originalPath(r.path) === r.path).map((original) => {
+  return routes.filter(r => r.path.startsWith('/projects/') && r.meta.frontmatter && originalPath(r) === r.path).map((original) => {
     const r = routeIn(routes, original.path, lang)!
     const fm = r.meta.frontmatter as Record<string, any>
     return { ...fm, path: r.path, title: fm.display || fm.title } as Project
@@ -32,7 +32,7 @@ export function usePosts(under?: string): ComputedRef<Post[]> {
 function listPosts(routes: RouteRecordNormalized[], lang: Lang, under?: string): Post[] {
   return routes.filter((r) => {
     const fm = r.meta.frontmatter as Record<string, any> | undefined
-    return fm?.date && !fm.draft && !r.path.endsWith('.html') && originalPath(r.path) === r.path
+    return fm?.date && !fm.draft && !r.path.endsWith('.html') && originalPath(r) === r.path
       && (!under || r.path.startsWith(`${under}/`))
   }).map((original) => {
     const r = routeIn(routes, original.path, lang)!
