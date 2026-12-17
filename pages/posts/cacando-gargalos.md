@@ -12,7 +12,9 @@ tags: [performance, simulation, c, gamedev]
 
 Já escrevi por aqui que o que mais amo no que faço é ser curioso, e que "_porque sim_" não explica nada. Pois bem: dizer que um jogo é rápido só porque usa um **Entity Component System** é um "_porque sim_" com nome mais ~_chique_~.
 
-Para quem não conhece, o ECS é uma forma de organizar um jogo em três partes: as **entidades**, que são apenas identificadores; os **componentes**, que guardam os dados, como posição e velocidade; e os **sistemas**, que percorrem esses dados e fazem algo com eles. Ele tem fama de ser rápido, e de fato pode ser, mas a fama não conta de onde vem essa velocidade. Como tenho uma engine de estudos construída em volta de um, a [rente], decidi descobrir por conta própria onde ela gastava o tempo.
+Para quem não conhece, o ECS é uma forma de organizar um jogo em três partes: as **entidades**, que são apenas identificadores; os **componentes**, que guardam os dados, como posição e velocidade; e os **sistemas**, que percorrem esses dados e fazem algo com eles.
+
+Ele tem fama de ser rápido, e de fato pode ser, mas a fama não conta de onde vem essa velocidade. Como tenho uma engine de estudos construída em volta de um, a [rente], decidi descobrir por conta própria onde ela gastava o tempo.
 
 Lembro, ainda, que este não é um tutorial sobre ECS, e tampouco um trabalho formal. Longe disso. Sou um estudante de desenvolvimento de jogos aprendendo engenharia de performance, com um punhado de números como guia.
 
